@@ -1,6 +1,6 @@
 Example usage with *f* ( *x* ) = ( *x* + 1.6)<sup>2</sup> ( *x* - 1.7)
 
-![](https://imgur.com/nrIDo0c)
+![Plot of (x+1.6)^2 (x-1.7)](https://i.imgur.com/nrIDo0c.jpg)
 
 It can be seen from the graph that *f* (-∞) = -∞ and *f* (∞) = ∞, and that *f* is increasing at -∞ and decreasing at 0. Therefore a root may be bracketed using [-∞, ∞] and local extrema may be bracketed using [-∞, 0] and [0, ∞]. It also turns out to be the case that the local extrema bracketed by [-∞, 0] is a root.
 
