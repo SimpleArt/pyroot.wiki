@@ -2,13 +2,17 @@
 
 The purpose of this package is to provide methods that give solutions to two main classes of numerical problems, root-finding and optimization, with guaranteed convergence reasonable.
 
-Root-finding is the task of solving *f* ( *x* ) = 0. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) has different signs at those points. Roots which do not have this behavior cannot be found with guaranteed convergence, but optimization allows one to find how close *f* ( *x* ) can get to 0.
+**Root-finding** is the task of solving *f* ( *x* ) = 0. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) has different signs at those points. Roots which do not have this behavior cannot be found with guaranteed convergence, but optimization allows one to find how close *f* ( *x* ) can get to 0.
 
-Optimization is the task of finding extreme values, a.k.a. local extrema, of *f* ( *x* ), which is when *f* ( *x* + d*x* ) ≈ *f* ( *x* - d*x* ) for very small d*x*. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) is increasing on one side and decreasing on the other. This is measured either by a given derivative function or an estimate using *f* ( *x* + d*x* ) - *f* ( *x* - d*x* ). To find the extrema, root-finding is then used.
+**Optimization** is the task of finding extreme values, a.k.a. local extrema, of *f* ( *x* ), which is when *f* ( *x* + d*x* ) ≈ *f* ( *x* - d*x* ) for very small d*x*. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) is increasing on one side and decreasing on the other. This is measured either by a given derivative function or an estimate using *f* ( *x* + d*x* ) - *f* ( *x* - d*x* ). To find the extrema, root-finding is then used.
+
+# Example
 
 ![Example plot](https://i.imgur.com/nrIDo0c.jpg)
 
 The above plot shows a function with two roots and two extreme values, where one of the roots is an extreme value. The root on the right may be bracketed using an initial bracket such as [0, 2]. The root on the left may be bracketed using an initial bracket such as [0, -2]. Note that `solver.root_in` should be used on the right root but `solver.optimize` should be used on the left root. There is also an extreme value bracketed by [0, 2], which occurs at *x* = 0.6.
+
+# Properties
 
 Shared properties of these methods are as follows:
 
@@ -27,13 +31,13 @@ To guarantee convergence, binary search, a.k.a. bisection, is used after 4 conse
 
 To avoid unnecessary binary search when the root is actually being approached rapidly, the distance from the last computed point is tripled after 3 consecutive iterations without the bracketing interval halving.
 
-Usage:
+# Usage:
 
 `solver.root_in(f, x1, x2, {method, iterations, error, f1, f2})`
 
 `solver.optimize(g, x1, x2, {method, iterations, error, f})`
 
-@params
+`@params`
 - `g`: the searched function for the local extrema.
 - `f`: the searched function for the root. Represents the derivative of `g` for `solver.optimize`.
 - `x1, x2`: initial bracket.
@@ -44,7 +48,7 @@ Usage:
 
 To enable/disable printed iterations, set `solver.print_flag = True/False`.
 
-@methods
+`@methods`
 ```python
 bracketing_method_dict = {
     'bisection'      : bisection
