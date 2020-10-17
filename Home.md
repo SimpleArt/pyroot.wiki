@@ -2,9 +2,13 @@
 
 The purpose of this package is to provide methods that give solutions to two main classes of numerical problems, root-finding and optimization, with guaranteed convergence reasonable.
 
-Root-finding is the task of solving *f* ( *x* ) = 0. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) has different signs at those points.
+Root-finding is the task of solving *f* ( *x* ) = 0. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) has different signs at those points. Roots which do not have this behavior cannot be found with guaranteed convergence, but optimization allows one to find how close *f* ( *x* ) can get to 0.
 
-Optimization is the task of finding extreme values of *f* ( *x* ), which is when *f* ( *x* + d*x* ) ≈ *f* ( *x* - d*x* ) for very small d*x*. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) is increasing on one side and decreasing on the other. This is measured either by a given derivative function or an estimate using *f* ( *x* + d*x* ) - *f* ( *x* - d*x* ). To find the extrema, root-finding is then used.
+Optimization is the task of finding extreme values, a.k.a. local extrema, of *f* ( *x* ), which is when *f* ( *x* + d*x* ) ≈ *f* ( *x* - d*x* ) for very small d*x*. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) is increasing on one side and decreasing on the other. This is measured either by a given derivative function or an estimate using *f* ( *x* + d*x* ) - *f* ( *x* - d*x* ). To find the extrema, root-finding is then used.
+
+![Example plot](https://i.imgur.com/nrIDo0c.jpg)
+
+The above plot shows a function with two roots and two extreme values, where one of the roots is an extreme value. The root on the right may be bracketed using an initial bracket such as [0, 2]. The root on the left may be bracketed using an initial bracket such as [0, -2]. Note that `solver.root_in` should be used on the right root but `solver.optimize` should be used on the left root. There is also an extreme value bracketed by [0, 2], which occurs at *x* = 0.6.
 
 Shared properties of these methods are as follows:
 
