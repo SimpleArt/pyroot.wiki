@@ -1,5 +1,6 @@
 - [Bisection](https://github.com/SimpleArt/solver/wiki/methods/bisection)
 - [False Position](https://github.com/SimpleArt/solver/wiki/methods/false-position)
+- [Muller](https://github.com/SimpleArt/solver/wiki/methods/muller)
 - [Dekker](https://github.com/SimpleArt/solver/wiki/methods/dekker)
 - [Brent](https://github.com/SimpleArt/solver/wiki/methods/brent)
 - [Chandrupatla](https://github.com/SimpleArt/solver/wiki/methods/chandrupatla)
@@ -16,7 +17,7 @@ The midpoint of the bracketing interval is used.
 ![Plot of bisection](https://i.imgur.com/CkuSeDd.jpg)
 
 ### Formula
-*t* = 0.5
+return *t* = 0.5
 
 # False Position
 a.k.a. Regula Falsi and Secant
@@ -26,7 +27,40 @@ The root is estimated using a secant line through *x*<sub>1</sub> and *x*<sub>2<
 ![Plot of false position](https://i.imgur.com/NYwT6eK.jpg)
 
 ### Formula
-*t* = *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) )
+return *t* = *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) )
+
+# Muller
+a.k.a. Quadratic
+
+The root is estimated using a quadratic interpolation through *x*<sub>1</sub>, *x*<sub>2</sub>, and *x*<sub>3</sub>. The root of the interpolating quadratic is computed with 2 iterations of Newton's method from the side of [ *x*<sub>1</sub>, *x*<sub>2</sub >] that is guaranteed to converge to the bracketed root.
+
+![Plot of Muller's method](https://i.imgur.com/3xtvLra.jpg)
+
+### Formula
+
+*a* = ( *f* ( *x*<sub>1</sub> ) - *f* ( *x*<sub>2</sub> ) ) / ( *x*<sub>1</sub> - *x*<sub>2</sub> )
+
+*c* = ( *f* ( *x*<sub>3</sub> ) - *f* ( *x*<sub>2</sub> ) ) / ( *x*<sub>3</sub> - *x*<sub>2</sub> )
+
+*b* = ( *a* - *c* ) / ( *x*<sub>1</sub> - *x*<sub>3</sub> )
+
+if *b* is 0:
+
+- return *t* = *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) )
+
+if *b* and *f* ( *x*<sub>1</sub> ) have the same sign:
+
+- *r* = *x*<sub>1</sub>
+
+else:
+
+- *r* = *x*<sub>2</sub>
+
+repeat two times:
+
+- *r* -= ( *f* ( *x*<sub>2</sub> ) + *a* ( *r* - *x*<sub>1</sub> ) + *b* ( *r* - *x*<sub>1</sub> ) ( *r* - *x*<sub>2</sub> ) ) / ( *a* + *b* ( ( *r* - *x*<sub>1</sub> ) + ( *r* - *x*<sub>2</sub> ) ) )
+
+return *t* = ( *r* - *x*<sub>2</sub> ) / ( *x*<sub>1</sub> - *x*<sub>2</sub> )
 
 # Dekker
 
@@ -35,7 +69,7 @@ The root is estimated using a secant line through *x*<sub>2</sub> and *x*<sub>3<
 ![Plot of Dekker's method](https://i.imgur.com/Twmcnfd.jpg)
 
 ### Formula
-*t* = ( *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>3</sub> ) ) ) ( ( *x*<sub>2</sub> - *x*<sub>3</sub> ) / ( *x*<sub>2</sub> - *x*<sub>1</sub> ) )
+return *t* = ( *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>3</sub> ) ) ) ( ( *x*<sub>2</sub> - *x*<sub>3</sub> ) / ( *x*<sub>2</sub> - *x*<sub>1</sub> ) )
 
 # Brent
 a.k.a. Brent-Dekker and fzeroin
@@ -68,3 +102,5 @@ if *t* < 0 or *t* > 1 or either
 2. (interpolation was last used and *t* | *x*<sub>1</sub> - *x*<sub>2</sub> | > 0.5 | *x*<sub>3</sub> - *x*<sub>4</sub> |)
 
 - *t* = 0.5
+
+return *t*
