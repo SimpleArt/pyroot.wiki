@@ -1,9 +1,9 @@
-- [Bisection](https://github.com/SimpleArt/solver/wiki/methods/bisection)
-- [False Position](https://github.com/SimpleArt/solver/wiki/methods/false-position)
-- [Muller](https://github.com/SimpleArt/solver/wiki/methods/muller)
-- [Dekker](https://github.com/SimpleArt/solver/wiki/methods/dekker)
-- [Brent](https://github.com/SimpleArt/solver/wiki/methods/brent)
-- [Chandrupatla](https://github.com/SimpleArt/solver/wiki/methods/chandrupatla)
+- [Bisection](https://github.com/SimpleArt/solver/wiki/methods#bisection)
+- [False Position](https://github.com/SimpleArt/solver/wiki/methods#false-position)
+- [Muller](https://github.com/SimpleArt/solver/wiki/methods#muller)
+- [Dekker](https://github.com/SimpleArt/solver/wiki/methods#dekker)
+- [Brent](https://github.com/SimpleArt/solver/wiki/methods#brent)
+- [Chandrupatla](https://github.com/SimpleArt/solver/wiki/methods#chandrupatla)
 
 Each method returns *t*, which is used to compute the next point with the formula
 
