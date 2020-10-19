@@ -61,10 +61,10 @@ if division by zero occurs:
 
 - *t* = *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) )
 
-if *t* < 0 or *t* > 1 or
+if *t* < 0 or *t* > 1 or either
 
-(bisection was last used and *t* | *x*<sub>1</sub> - *x*<sub>2</sub> | > 0.5 | *x*<sub>2</sub> - *x*<sub>3</sub> | )
+1. (bisection was last used and *t* | *x*<sub>1</sub> - *x*<sub>2</sub> | > 0.5 | *x*<sub>2</sub> - *x*<sub>3</sub> | )
 
-(interpolation was last used and *t* | *x*<sub>1</sub> - *x*<sub>2</sub> | > 0.5 | *x*<sub>3</sub> - *x*<sub>4</sub> |)
+2. (interpolation was last used and *t* | *x*<sub>1</sub> - *x*<sub>2</sub> | > 0.5 | *x*<sub>3</sub> - *x*<sub>4</sub> |)
 
 - *t* = 0.5
