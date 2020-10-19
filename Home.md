@@ -6,7 +6,7 @@ The purpose of this package is to provide methods that give solutions to two mai
 
 **Optimization** is the task of finding extreme values, a.k.a. local extrema, of *f* ( *x* ), which is when *f* ( *x* + d*x* ) ≈ *f* ( *x* - d*x* ) for very small d*x*. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) is increasing on one side and decreasing on the other. This is measured either by a given derivative function or an estimate using *f* ( *x* + d*x* ) - *f* ( *x* - d*x* ). To find the extrema, root-finding is then used.
 
-# [Example](https://github.com/SimpleArt/solver/wiki/Example-Usage)
+# Example
 
 ![Example plot](https://i.imgur.com/nrIDo0c.jpg)
 
@@ -33,7 +33,7 @@ Shared properties of these methods are as follows:
 
 <sup><3></sup>Optimization when *g* ( *x* ) is infinite will lead to unexpected or incorrect results if *x* is finite and *g* has to be numerically estimated. Often at such points the slope on either side of *x* has different signs. For example, *g* ( *x* ) = 1 / *x*<sup>2</sup> has +∞ slope on the left of *x* = 0 and -∞ slope on the right of *x* = 0. If, however, *x* is infinite, then there is only one "side", meaning the slope can be chosen accordingly with correct sign. Likewise, if *x* is infinite but *g* ( *x* ) is not, it is assumed that the slope is 0 for a horizontal asymptote.
 
-# Usage:
+# [Usage](https://github.com/SimpleArt/solver/wiki/Example-Usage)
 
 `solver.root_in(f, x1, x2, {method, iterations, error, f1, f2})`
 
