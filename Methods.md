@@ -1,0 +1,70 @@
+- [Bisection](https://github.com/SimpleArt/solver/wiki/methods/bisection)
+- [False Position](https://github.com/SimpleArt/solver/wiki/methods/false-position)
+- [Dekker](https://github.com/SimpleArt/solver/wiki/methods/dekker)
+- [Brent](https://github.com/SimpleArt/solver/wiki/methods/brent)
+- [Chandrupatla](https://github.com/SimpleArt/solver/wiki/methods/chandrupatla)
+
+Each method returns *t*, which is used to compute the next point with the formula
+
+*x* = *x*<sub>1</sub> + *t* ( *x*<sub>2</sub> - *x*<sub>1</sub> )
+
+# Bisection
+a.k.a. binary search
+
+The midpoint of the bracketing interval is used.
+
+![Plot of bisection](https://i.imgur.com/CkuSeDd.jpg)
+
+### Formula
+*t* = 0.5
+
+# False Position
+a.k.a. Regula Falsi and Secant
+
+The root is estimated using a secant line through *x*<sub>1</sub> and *x*<sub>2</sub>.
+
+![Plot of false position](https://i.imgur.com/NYwT6eK.jpg)
+
+### Formula
+*t* = *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) )
+
+# Dekker
+
+The root is estimated using a secant line through *x*<sub>2</sub> and *x*<sub>3</sub>.
+
+![Plot of Dekker's method](https://i.imgur.com/Twmcnfd.jpg)
+
+### Formula
+*t* = ( *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>3</sub> ) ) ) ( ( *x*<sub>2</sub> - *x*<sub>3</sub> ) / ( *x*<sub>2</sub> - *x*<sub>1</sub> ) )
+
+# Brent
+a.k.a. Brent-Dekker and fzeroin
+
+When possible, inverse quadratic interpolation through *x*<sub>1</sub>, *x*<sub>2</sub>, and *x*<sub>3</sub> is used. If division by zero would occur, a secant line through *x*<sub>1</sub> and *x*<sub>2</sub> is used instead. Some conditions are then checked to use bisection instead.
+
+![Plot of Brent's method](https://i.imgur.com/6FtwkSd.jpg)
+
+### Formula
+*l* = ( *x*<sub>3</sub> - *x*<sub>2</sub> ) / ( *x*<sub>1</sub> - *x*<sub>2</sub> )
+
+*a* = *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>1</sub> ) - *f* ( *x*<sub>2</sub> ) )
+
+*b* = *f* ( *x*<sub>3</sub> ) / ( *f* ( *x*<sub>1</sub> ) - *f* ( *x*<sub>3</sub> ) )
+
+*c* = *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>3</sub> ) - *f* ( *x*<sub>2</sub> ) )
+
+*d* = *f* ( *x*<sub>1</sub> ) / ( *f* ( *x*<sub>3</sub> ) - *f* ( *x*<sub>1</sub> ) )
+
+*t* = *a b* + *c d l*
+
+if division by zero occurs:
+
+- *t* = *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) )
+
+if *t* < 0 or *t* > 1 or
+
+(bisection was last used and *t* | *x*<sub>1</sub> - *x*<sub>2</sub> | > 0.5 | *x*<sub>2</sub> - *x*<sub>3</sub> | )
+
+(interpolation was last used and *t* | *x*<sub>1</sub> - *x*<sub>2</sub> | > 0.5 | *x*<sub>3</sub> - *x*<sub>4</sub> |)
+
+- *t* = 0.5
