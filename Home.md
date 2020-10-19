@@ -29,7 +29,7 @@ Shared properties of these methods are as follows:
 
 <sup><1></sup>To guarantee convergence, bisection, a.k.a. binary search, is used after 4 consecutive iterations without the bracketing interval halving.
 
-<sup><2></sup>To avoid unnecessary binary search when the root is actually being approached rapidly, the distance from the last computed point is tripled after 3 consecutive iterations without the bracketing interval halving.
+<sup><2></sup>To avoid unnecessary binary search when the root is actually being approached rapidly, a combination of methods (including an Illinois-like method) is tried to bring the estimate of the root towards x1.
 
 <sup><3></sup>Optimization when *g* ( *x* ) is infinite will lead to unexpected or incorrect results if *x* is finite and *g* has to be numerically estimated. Often at such points the slope on either side of *x* has different signs. For example, *g* ( *x* ) = 1 / *x*<sup>2</sup> has +∞ slope on the left of *x* = 0 and -∞ slope on the right of *x* = 0. If, however, *x* is infinite, then there is only one "side", meaning the slope can be chosen accordingly with correct sign. Likewise, if *x* is infinite but *g* ( *x* ) is not, it is assumed that the slope is 0 for a horizontal asymptote.
 
@@ -53,13 +53,15 @@ To enable/disable printed iterations, set `solver.print_flag = True/False`.
 `@methods`
 ```python
 bracketing_method_dict = {
-    'bisection'      : bisection
-    'binary search'  : bisection
-    'regula falsi'   : secant
-    'false position' : secant
-    'secant'         : secant
-    'dekker'         : dekker
-    'brent'          : brent
+    'bisection'      : bisection,
+    'binary search'  : bisection,
+    'regula falsi'   : secant,
+    'false position' : secant,
+    'secant'         : secant,
+    'muller'         : newton_quadratic,
+    'quadratic'      : newton_quadratic,
+    'dekker'         : dekker,
+    'brent'          : brent,
     'chandrupatla'   : chandrupatla  # default
 }
 ```
