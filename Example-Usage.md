@@ -2,7 +2,7 @@ Example usage with *f* ( *x* ) = ( *x* + 1.6)<sup>2</sup> ( *x* - 1.7)
 
 ![Plot of (x+1.6)^2 (x-1.7)](https://i.imgur.com/nrIDo0c.jpg)
 
-It can be seen from the graph that *f* (-∞) = -∞ and *f* (∞) = ∞, and that *f* is increasing at ±∞ and decreasing at 0. Therefore a root may be bracketed using [-∞, ∞] and local extrema may be bracketed using [-∞, 0] and [0, ∞]. It also turns out to be the case that the local extrema bracketed by [-∞, 0] is a root.
+### Setup
 
 ```python
 >>> import solver
@@ -11,8 +11,15 @@ It can be seen from the graph that *f* (-∞) = -∞ and *f* (∞) = ∞, and th
 ...     if x < -1e100: return -inf
 ...     if x > +1e100: return +inf
 ...     else: return (x+1.6)*(x+1.6)*(x-1.7)
-...
+... 
 >>> solver.print_flag = True
+```
+
+### Root In
+
+Notice that *f* (-∞) = -∞ and *f* (∞) = ∞, so [-∞, ∞] gives a bracket for a root.
+
+```python
 >>> solver.root_in(f, -inf, inf)
 f(0.0)  = -4.352
 f(1.0)  = -4.732
@@ -26,6 +33,13 @@ f(1.6999999995413932)   = -4.994227050525101e-09
 f(1.7000000000000042)   = 4.594324920503835e-14
 f(1.6999999999999957)   = -4.594324920503811e-14
 1.6999999999999997
+```
+
+### Optimize
+
+Notice that *f* ( *x* ) is increasing at ±∞ but decreasing at 0, so [0, ∞] and [0, -∞] give brackets for extreme values.
+
+```python
 >>> solver.optimize(f, -inf, 0)
 g(-inf)         = -inf
 g(0)    = -4.352
