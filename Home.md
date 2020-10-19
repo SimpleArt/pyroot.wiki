@@ -19,17 +19,19 @@ Shared properties of these methods are as follows:
 - `solver.root_in` uses one function evaluation per iteration.
 - `solver.optimize` uses one derivative evaluation per iteration, which is two function evaluations if the derivative is not given. This may mean optimization is two times slower than expected.
 - The bracket always shrinks.
-- Convergence is guaranteed because the bracketing interval halves at least every 5 iterations.<sup>1,2</sup>
-- Infinitely large initial brackets may be used, as well as initial points where *f* ( *x* ) is infinite.
+- Convergence is guaranteed because the bracketing interval halves at least every 5 iterations.<sup><1,2></sup>
+- Infinitely large initial brackets may be used, as well as initial points where *f* ( *x* ) is infinite.<sup><3></sup>
 - Brackets do not care about the order, [-3, 2] and [2, -3] are the same.
 - If the initial bracket is [ *x*, *y* ] where *x* and *y* are infinite then 0 is checked as the first point.
 - If the bracket is [ *x*, *y* ], where *x* is infinite and *y* is not, then:
   - If *x* and *y* have the same signs, then the next point is 2*y* + sign( *y* ).
   - If *x* and *y* have different signs, then the next point is sign( *x* ).
 
-<sup>1</sup>To guarantee convergence, bisection, a.k.a. binary search, is used after 4 consecutive iterations without the bracketing interval halving.
+<sup><1></sup>To guarantee convergence, bisection, a.k.a. binary search, is used after 4 consecutive iterations without the bracketing interval halving.
 
-<sup>2</sup>To avoid unnecessary binary search when the root is actually being approached rapidly, the distance from the last computed point is tripled after 3 consecutive iterations without the bracketing interval halving.
+<sup><2></sup>To avoid unnecessary binary search when the root is actually being approached rapidly, the distance from the last computed point is tripled after 3 consecutive iterations without the bracketing interval halving.
+
+<sup><3></sup>Optimization when *g* ( *x* ) is infinite will lead to unexpected or incorrect results if *x* is finite and *g* has to be numerically estimated. Often at such points the slope on either side of *x* has different signs. For example, *g* ( *x* ) = 1 / *x*<sup>2</sup> has +∞ slope on the left of *x* = 0 and -∞ slope on the right of *x* = 0. If, however, *x* is infinite, then there is only one "side", meaning the slope can be chosen accordingly with correct sign. Likewise, if *x* is infinite but *g* ( *x* ) is not, it is assumed that the slope is 0 for a horizontal asymptote.
 
 # Usage:
 
