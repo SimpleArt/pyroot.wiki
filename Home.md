@@ -1,6 +1,6 @@
 # Welcome to the solver wiki!
 
-The purpose of this package is to provide methods that give solutions to two main classes of numerical problems, root-finding and optimization, with guaranteed convergence reasonable.
+The purpose of this package is to provide methods that give solutions to two main classes of numerical problems, root-finding and optimization, with guaranteed convergence, under certain conditions.
 
 **Root-finding** is the task of solving *f* ( *x* ) = 0. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) has different signs at those points. Roots which do not have this behavior cannot be found with guaranteed convergence, but optimization allows one to find how close *f* ( *x* ) can get to 0.
 
