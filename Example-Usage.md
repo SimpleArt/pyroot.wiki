@@ -1,4 +1,4 @@
-Example usage with *f* ( *x* ) = ( *x* + 1.6)<sup>2</sup> ( *x* - 1.7)
+Example usage with *f* ( *x* ) = ( *x* + 1.6 )<sup>2</sup> ( *x* - 1.7 )
 
 ![Plot of (x+1.6)^2 (x-1.7)](https://i.imgur.com/nrIDo0c.jpg)
 
