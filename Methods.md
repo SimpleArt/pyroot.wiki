@@ -64,12 +64,14 @@ return *t* = ( *r* - *x*<sub>2</sub> ) / ( *x*<sub>1</sub> - *x*<sub>2</sub> )
 
 # Dekker
 
-The root is estimated using a secant line through *x*<sub>2</sub> and *x*<sub>3</sub>.
+The root is estimated using a secant line through *x*<sub>2</sub> and either *x*<sub>1</sub> or *x*<sub>3</sub>. If *x*<sub>3</sub> is closer to *x*<sub>2</sub> than *x*<sub>1</sub> and *f* ( *x*<sub>2</sub> ) ≠ *f* ( *x*<sub>3</sub> ), then *x*<sub>3</sub> is used. Otherwise *x*<sub>1</sub> is used.
 
 ![Plot of Dekker's method](https://i.imgur.com/Twmcnfd.jpg)
 
 ### Formula
-return *t* = ( *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>3</sub> ) ) ) ( ( *x*<sub>2</sub> - *x*<sub>3</sub> ) / ( *x*<sub>2</sub> - *x*<sub>1</sub> ) )
+if *f* ( *x*<sub>2</sub> ) = *f* ( *x*<sub>3</sub> ) or *t* ≥ 0.5: return *t* = *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) )
+
+else: return *t* = ( *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>3</sub> ) ) ) ( ( *x*<sub>2</sub> - *x*<sub>3</sub> ) / ( *x*<sub>2</sub> - *x*<sub>1</sub> ) )
 
 # Brent
 a.k.a. Brent-Dekker and fzeroin
