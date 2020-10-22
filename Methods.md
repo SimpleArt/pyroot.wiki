@@ -5,12 +5,45 @@
 - [Brent](https://github.com/SimpleArt/solver/wiki/methods#brent)
 - [Chandrupatla](https://github.com/SimpleArt/solver/wiki/methods#chandrupatla)
 
+# Convergence
+### Order of Convergence
+Let *d<sub>n</sub>* be the number of digits accurate on the *n*th iteration. The order of convergence may be interpreted as
+
+lim<sub>*n* → ∞</sub> ( *d<sub>n</sub>* / *d<sub>n-1</sub>* ), the ratio of the digits accurate.
+
+For example, if the order of convergence for a method is 1.500, then it can be expected that that method gains 50.0% more digits accurate on every iteration eventually.
+
+All methods have an order of convergence of at least 1.000, meaning they will converge.
+
+Assuming the root is simple, the orders of convergence for each of the methods are as follows:
+
+| Method | Order |
+| :--- | :---: |
+| Bisection | 1.000 |
+| False Position | 1.414 |
+| Muller | 1.731 |
+| Dekker | 1.618 |
+| Brent | 1.731 |
+| Chandrupatla | 1.731 |
+
+### Rate of Convergence
+The rate of convergence is a refinement of the order of convergence. While the order of convergence describes the first term in the error, the rate of convergence describes the second term.
+
+*d<sub>n</sub>* ~ order *d<sub>n-1</sub>* + log(1/rate), where the base of the log depends on what numbering system is used for *d<sub>n</sub>* (e.g. 2 = binary, 10 = base 10).
+
+All methods have an order of at least 1.000, in which case the rate is no greater than 2<sup>-1/5</sup>, meaning every 5 iterations have to at least give one additional bit of accuracy.
+
+The rate of convergence is often complicated and related to how well the root can be linearly approximated for the given function. Because of this and that it is less interesting than the order of convergence, these are not listed out.
+
+# General Methodology
 Each method returns *t*, which is used to compute the next point with the formula
 
 *x* = *x*<sub>2</sub> + *t* ( *x*<sub>1</sub> - *x*<sub>2</sub> )
 
 # Bisection
 *a.k.a. binary search*
+
+*order = 1.000*
 
 The midpoint of the bracketing interval is used.
 
@@ -21,6 +54,8 @@ return *t* = 0.5
 # False Position
 *a.k.a. Regula Falsi and Secant*
 
+*order = 1.414*
+
 The root is estimated using a secant line through *x*<sub>1</sub> and *x*<sub>2</sub>.
 
 return *t* = *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) )
@@ -29,6 +64,8 @@ return *t* = *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub
 
 # Muller
 *a.k.a. Quadratic*
+
+*order = 1.731*
 
 The root is estimated using a quadratic interpolation through *x*<sub>1</sub>, *x*<sub>2</sub>, and *x*<sub>3</sub>. The root of the interpolating quadratic is computed with 2 iterations of Newton's method from the side of [ *x*<sub>1</sub>, *x*<sub>2</sub >] that is guaranteed to converge to the bracketed root.
 
@@ -60,6 +97,8 @@ return *t* = ( *r* - *x*<sub>2</sub> ) / ( *x*<sub>1</sub> - *x*<sub>2</sub> )
 
 # Dekker
 
+*order = 1.618*
+
 The root is estimated using a secant line through *x*<sub>2</sub> and either *x*<sub>1</sub> or *x*<sub>3</sub>. If *x*<sub>1</sub> is closer to *x*<sub>2</sub> than *x*<sub>1</sub> or *f* ( *x*<sub>2</sub> ) = *f* ( *x*<sub>3</sub> ), then *x*<sub>1</sub> is used. Otherwise *x*<sub>3</sub> is used.
 
 if *f* ( *x*<sub>2</sub> ) = *f* ( *x*<sub>3</sub> ) or *t* ≥ 0.5: return *t* = *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) )
@@ -70,6 +109,8 @@ else: return *t* = ( *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* (
 
 # Brent
 *a.k.a. Brent-Dekker and fzeroin*
+
+*order = 1.731*
 
 When possible, inverse quadratic interpolation through *x*<sub>1</sub>, *x*<sub>2</sub>, and *x*<sub>3</sub> is used. If division by zero would occur, a secant line through *x*<sub>1</sub> and *x*<sub>2</sub> is used instead. Some conditions are then checked to use bisection instead.
 
