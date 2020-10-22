@@ -32,12 +32,12 @@ Shared properties of these methods are as follows:
     - If the initial points are close estimates of the root, the returned result is likely even more accurate.
     - The returned result is outside of the given interval.
   - Otherwise if *y* is infinite, swap *x* and *y* to guarantee *x* holds the infinite value and continue:
-  - If *x - y* is infinite, then both *x* and *y* are infinite or overflow occurred.
-    - The next point used is 0.
-  - Otherwise if *x* is infinite, then perform an [exponential search](https://en.wikipedia.org/wiki/Binary_search_algorithm#Exponential_search).
+  - If *x* is infinite, then perform an [exponential search](https://en.wikipedia.org/wiki/Binary_search_algorithm#Exponential_search) towards *x*.
     - The next point is either sign( *x* ) or 2*y*, depending on which is closer to *x*.
     - If sign( *x* ) *y* < 1, thens sign( *x* ).
     - Otherwise 2*y*.
+  - Otherwise if *x - y* is infinite, then overflow occurred.
+    - The next point used is 0.
   - Otherwise if *f* ( *x* ) or *f* ( *y* ) is infinite, then perform a binary search.
   - Otherwise, the next point is *y* + *t* ( *x* - *y* ).
     - In every other case, *t* = 0.5 is set to suggest something like bisection was used.
