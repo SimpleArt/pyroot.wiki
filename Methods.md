@@ -64,6 +64,7 @@ To avoid under-/over-flow, these formulas are rewritten
 
 - 0.5 *x*<sub>1</sub> + 0.5 *x*<sub>2</sub>
 - sign( *x*<sub>1</sub> ) √| *x*<sub>1</sub> | √| *x*<sub>2</sub> |
+
 when needed. If the geometric mean is used and *x*<sub>1</sub>, *x*<sub>2</sub> have different signs, the smaller of the two is replaced by the smallest positive float times the sign of the other before square rooting.
 
 ### Tolerance
