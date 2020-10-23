@@ -38,6 +38,9 @@ All methods have an order of at least 1.000, in which case the rate is no greate
 The rate of convergence is often complicated and related to how well the root can be linearly approximated for the given function. Because of this and that it is less interesting than the order of convergence, these are not listed out.
 
 # General Methodology
+
+### Next Computed point.
+
 Each method returns *t*, which is used to compute the next point with the formula
 
 *x* = *x*<sub>2</sub> + *t* ( *x*<sub>1</sub> - *x*<sub>2</sub> )
@@ -48,7 +51,11 @@ Two edge cases are considered.
 
 2. If *f* ( *x* ) is infinite, bisection is used because interpolation is unreliable in this situation.
 
-Except in the first case, when *t* = 0.5 is set, the formula above is used. If *t* = 0.5, then an alternation of arithmetic and geometric means is used. Swap *x*<sub>1</sub> and *x*<sub>2</sub> so that they are sorted by absolute value.
+Except in the first case, when *t* = 0.5 is set, the formula above is used.
+
+### Binary Search
+
+If *t* = 0.5, then an alternation of arithmetic and geometric means is used. Swap *x*<sub>1</sub> and *x*<sub>2</sub> so that they are sorted by absolute value.
 
 - If arithmetic mean is used and
   - 2 *x*<sub>2</sub> does not overflow then *x* = 0.5 ( *x*<sub>1</sub> + *x*<sub>2</sub> ) is set.
@@ -59,9 +66,13 @@ Except in the first case, when *t* = 0.5 is set, the formula above is used. If *
     - *x*<sub>1</sub> and *x*<sub>2</sub> have different signs, then *x*<sub>1</sub> = sign( *x*<sub>2</sub> ) *realmin* is set, where *realmin* is the smallest positive float.
     - *x* = sign( *x*<sub>1</sub> ) √| *x*<sub>1</sub> | √| *x*<sub>2</sub> | set.
 
+### Tolerance
+
 Finally, an adjustment is made so that searching over intervals smaller than the desired error is avoided. This is done by rounding towards the midpoint of the interval.
 
 *x* = *x* + 0.25 ( *error* + 1e-14 | *x* | ) sign( ( *x*<sub>1</sub> - *x* ) + ( *x*<sub>2</sub> - *x* ) )
+
+### Guaranteed Convergence
 
 At the end of each iteration, a new value of *t* is chosen. To guarantee convergence, several additional measures are checked.
 
@@ -78,7 +89,7 @@ At the end of each iteration, a new value of *t* is chosen. To guarantee converg
 
 *order = 1.000*
 
-The midpoint of the bracketing interval is used. The midpoint of two real numbers *x* and *y* is given by the arithmetic mean, 0.5 ( *x* + *y* ). The amount of reals between *x* and *y* that are on the left and right sides of the arithmetic mean are equal, but the amount of floats are not. The "middle" float is given by the geometric mean, √( *x y* ), if *x* and *y* are both positive. To ensure a fast search through both reals and floats, arithmetic and geometric means are alternated when *t* = 0.5. This combination gives convergence in at most 68 iterations when pure bisection is used and at most 351 iterations when other methods are used. The implementation is described above in [General Methodology](https://github.com/SimpleArt/solver/wiki/methods#general-methodology).
+A midpoint of the bracketing interval is used to halve either the absolute or relative errors. To halve the absolute error, the traditional arithmetic mean is used. To halve the relative error, the geometric mean is used. To ensure both are eventually halved, the two types of means used are alternated. This combination gives convergence in at most 68 iterations when pure bisection is used and at most 351 iterations when other methods are used as well. The implementation is described above in [General Methodology](https://github.com/SimpleArt/solver/wiki/methods#general-methodology).
 
 return *t* = 0.5
 
