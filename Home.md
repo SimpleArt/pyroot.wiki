@@ -23,24 +23,9 @@ Shared properties of these methods are as follows:
   - To guarantee convergence, binary search, is used after 4 consecutive iterations without the bracketing interval halving.
   - To avoid unnecessary binary search when the root is actually being approached rapidly, a combination of methods (including an Illinois-like method) is tried to bring the estimate of the root towards x1.
 - Infinitely large initial brackets may be used, as well as initial points where *f* ( *x* ) is infinite.
+  - Infinite brackets are rounded inwards to the nearest finite float.
   - Optimization when *g* ( *x* ) is infinite will lead to unexpected or incorrect results if *x* is finite and *g* has to be numerically estimated. Often at such points the slope on either side of *x* has different signs. For example, *g* ( *x* ) = 1 / *x*<sup>2</sup> has +∞ slope on the left of *x* = 0 and -∞ slope on the right of *x* = 0. If, however, *x* is infinite, then there is only one "side", meaning the slope can be chosen accordingly with correct sign. Likewise, if *x* is infinite but *g* ( *x* ) is not, it is assumed that the slope is 0 for a horizontal asymptote.
 - Brackets do not care about the order, [-3, 2] and [2, -3] are the same.
-- If the bracket for root-finding is [ *x*, *y* ] then:
-  - If *x* = *y*, then *x* is returned.
-  - Otherwise if *f* ( *x* ) and *f* ( *y* ) have the same sign, then:
-    - One iteration of the secant method is used.
-    - If the initial points are close estimates of the root, the returned result is likely even more accurate.
-    - The returned result is outside of the given interval.
-  - Otherwise if *y* is infinite, swap *x* and *y* to guarantee *x* holds the infinite value and continue:
-  - If *x* is infinite, then perform an [exponential search](https://en.wikipedia.org/wiki/Binary_search_algorithm#Exponential_search) towards *x*.
-    - The next point is either sign( *x* ) or 2*y*, depending on which is closer to *x*.
-    - If sign( *x* ) *y* < 1, thens sign( *x* ).
-    - Otherwise 2*y*.
-  - Otherwise if *x - y* is infinite, then overflow occurred.
-    - The next point used is 0.
-  - Otherwise if *f* ( *x* ) or *f* ( *y* ) is infinite, then perform a binary search.
-  - Otherwise, the next point is *y* + *t* ( *x* - *y* ).
-    - In every other case, *t* = 0.5 is set to suggest something like bisection was used.
 
 # [Usage](https://github.com/SimpleArt/solver/wiki/Example-Usage)
 
