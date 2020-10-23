@@ -18,8 +18,11 @@ Shared properties of these methods are as follows:
 
 - `solver.root_in` uses one function evaluation per iteration.
 - `solver.optimize` uses one derivative evaluation per iteration, which is two function evaluations if the derivative is not given. This may mean optimization is two times slower than expected.
-- The bracket always shrinks, unless the required sign change is failed.
-- Convergence is guaranteed because the bracketing interval halves at least every 5 iterations.
+- If *f* ( *x* ) does not change sign, then:
+  - One iteration of the secant method is used.
+  - If the points are close to the root, the returned result is likely also very close to the root.
+  - The returned result is outside of the bracketing interval.
+- Convergence is guaranteed in at most 351 iterations.
   - To guarantee convergence, binary search, is used after 4 consecutive iterations without the bracketing interval halving.
   - To avoid unnecessary binary search when the root is actually being approached rapidly, a combination of methods (including an Illinois-like method) is tried to bring the estimate of the root towards x1.
 - Infinitely large initial brackets may be used, as well as initial points where *f* ( *x* ) is infinite.
