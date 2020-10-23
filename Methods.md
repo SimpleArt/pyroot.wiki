@@ -78,7 +78,7 @@ At the end of each iteration, a new value of *t* is chosen. To guarantee converg
 
 *order = 1.000*
 
-The midpoint of the bracketing interval is used. The midpoint of two real numbers *x* and *y* is given by the arithmetic mean, 0.5 ( *x* + *y* ). The amount of reals between *x* and *y* that are on the left and right sides of the arithmetic mean are equal, but the amount of floats are not. The "middle" float is given by the geometric mean, √( *x y* ), if *x* and *y* are both positive. To ensure a fast search through both reals and floats, arithmetic and geometric means are alternated when *t* = 0.5. This combination gives convergence in at most 68 iterations when pure bisection is used and at most 408 iterations when other methods are used. The implementation is described above in [General Methodology](https://github.com/SimpleArt/solver/wiki/methods#general-methodology).
+The midpoint of the bracketing interval is used. The midpoint of two real numbers *x* and *y* is given by the arithmetic mean, 0.5 ( *x* + *y* ). The amount of reals between *x* and *y* that are on the left and right sides of the arithmetic mean are equal, but the amount of floats are not. The "middle" float is given by the geometric mean, √( *x y* ), if *x* and *y* are both positive. To ensure a fast search through both reals and floats, arithmetic and geometric means are alternated when *t* = 0.5. This combination gives convergence in at most 68 iterations when pure bisection is used and at most 351 iterations when other methods are used. The implementation is described above in [General Methodology](https://github.com/SimpleArt/solver/wiki/methods#general-methodology).
 
 return *t* = 0.5
 
