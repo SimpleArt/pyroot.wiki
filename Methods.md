@@ -55,22 +55,22 @@ Except in the first case, when *t* = 0.5 is set, the formula above is used.
 
 ### Binary Search
 
-If *t* = 0.5, then an alternation of arithmetic and geometric means is used. Swap *x*<sub>1</sub> and *x*<sub>2</sub> so that they are sorted by absolute value.
+If *t* = 0.5, then an alternation of arithmetic and geometric means is used.
 
-- If arithmetic mean is used and
-  - 2 *x*<sub>2</sub> does not overflow then *x* = 0.5 ( *x*<sub>1</sub> + *x*<sub>2</sub> ) is set.
-  - Otherwise *x* = 0.5 *x*<sub>1</sub> + 0.5 *x*<sub>2</sub> is set.
-- If geometric mean is used and
-  - *x*<sub>1</sub> and *x*<sub>2</sub> have different signs, *x*<sub>1</sub><sup>2</sup> doesn't underflow, *x*<sub>2</sub><sup>2</sup> doesn't overflow, then *x* = sign( *x*<sub>1</sub> ) √( *x*<sub>1</sub> *x*<sub>2</sub> ) is set.
-  - Otherwise:
-    - *x*<sub>1</sub> and *x*<sub>2</sub> have different signs, then *x*<sub>1</sub> = sign( *x*<sub>2</sub> ) *realmin* is set, where *realmin* is the smallest positive float.
-    - *x* = sign( *x*<sub>1</sub> ) √| *x*<sub>1</sub> | √| *x*<sub>2</sub> | set.
+- If arithmetic mean is used, then *x* = 0.5 ( *x*<sub>1</sub> + *x*<sub>2</sub> ) is set.
+- If geometric mean is used, then *x* = sign( *x*<sub>1</sub> ) √( *x*<sub>1</sub> *x*<sub>2</sub> ) is set.
+
+To avoid under-/over-flow, these formulas are rewritten
+
+- 0.5 *x*<sub>1</sub> + 0.5 *x*<sub>2</sub>
+- sign( *x*<sub>1</sub> ) √| *x*<sub>1</sub> | √| *x*<sub>2</sub> |
+when needed. If the geometric mean is used and *x*<sub>1</sub>, *x*<sub>2</sub> have different signs, the smaller of the two is replaced by the smallest positive float times the sign of the other before square rooting.
 
 ### Tolerance
 
 Finally, an adjustment is made so that searching over intervals smaller than the desired error is avoided. This is done by rounding towards the midpoint of the interval.
 
-*x* = *x* + 0.25 ( *error* + 1e-14 | *x* | ) sign( ( *x*<sub>1</sub> - *x* ) + ( *x*<sub>2</sub> - *x* ) )
+*x* = *x* + 0.25 ( *error* + 10<sup>-14</sup> | *x* | ) sign( ( *x*<sub>1</sub> - *x* ) + ( *x*<sub>2</sub> - *x* ) )
 
 ### Guaranteed Convergence
 
