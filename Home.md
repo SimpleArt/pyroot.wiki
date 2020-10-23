@@ -22,7 +22,7 @@ Shared properties of these methods are as follows:
   - One iteration of the secant method is used.
   - If the points are close to the root, the returned result is likely also very close to the root.
   - The returned result is outside of the bracketing interval.
-- Convergence is guaranteed in at most 351 iterations.
+- Convergence is guaranteed in at most 351 iterations (or at most 160 iterations with default settings).
   - To guarantee convergence, binary search, is used after 4 consecutive iterations without the bracketing interval halving.
   - To avoid unnecessary binary search when the root is actually being approached rapidly, a combination of methods (including an Illinois-like method) is tried to bring the estimate of the root towards x1.
 - Infinitely large initial brackets may be used, as well as initial points where *f* ( *x* ) is infinite.
