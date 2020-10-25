@@ -18,6 +18,8 @@ Extreme values: -1.6 and 0.6
 ... 
 ```
 
+Remark: Root-finding for polynomials can be done with infinite bounds when written with products, such as with [Horner's method](https://en.wikipedia.org/wiki/Horner's_method). This is recommended because python does not natively support exponentiation with infinite floats but does support multiplication with infinite floats.
+
 ### Root In
 
 Notice that *f* (-∞) = -∞ and *f* (∞) = ∞, so [-∞, ∞] gives a bracket for a root.
