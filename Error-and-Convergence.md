@@ -1,13 +1,13 @@
-- [Absolute Error](https://github.com/SimpleArt/solver/wiki/Error-and-Convergence#Absolute-Error)
-- [Relative Error](https://github.com/SimpleArt/solver/wiki/Error-and-Convergence#Relative-Error)
-- [Order of Convergence](https://github.com/SimpleArt/solver/wiki/Error-and-Convergence#Order-of-Convergence)
-- [Rate of Convergence](https://github.com/SimpleArt/solver/wiki/Error-and-Convergence#Rate-of-Convergence)
+- [Absolute Error](https://github.com/SimpleArt/solver/wiki/Error-and-Convergence#absolute-error)
+- [Relative Error](https://github.com/SimpleArt/solver/wiki/Error-and-Convergence#relative-error)
+- [Order of Convergence](https://github.com/SimpleArt/solver/wiki/Error-and-Convergence#order-of-convergence)
+- [Rate of Convergence](https://github.com/SimpleArt/solver/wiki/Error-and-Convergence#rate-of-convergence)
 
 # Absolute Error
-There are two main types of error. The absolute error is defined as the distance from the root and is bounded by | *x* - *y* |. This gives one way to terminate and is often the type of error a user wants. To guarantee this error is halved, the [arithmetic mean (AM)](https://github.com/SimpleArt/solver/wiki/Binary-Search#Arithmetic-Mean-(AM)) is used.
+There are two main types of error. The absolute error is defined as the distance from the root and is bounded by | *x* - *y* |. This gives one way to terminate and is often the type of error a user wants. To guarantee this error is halved, the [arithmetic mean (AM)](https://github.com/SimpleArt/solver/wiki/Binary-Search#arithmetic-mean-am) is used.
 
 # Relative Error
-Although absolute error is simple to understand, it does not actually match the structure of floating point numbers and misses the concept of significant figures. The relative error is defined as the absolute error divided by the absolute value of the root and is estimated by | *x*<sub>1</sub> - *x*<sub>2</sub> | / (0.5 | *x*<sub>1</sub> + *x*<sub>2</sub> |). There are several interpretations of the relative error. One interpretation is it measures the number of significant figures to which the root is found. Another intuitive interpretation is it measures how close the ratio *x*<sub>1</sub> / *x*<sub>2</sub> is to 1. To guarantee this error is halved, the [geometric mean (GM)](https://github.com/SimpleArt/solver/wiki/Binary-Search#Geometric-Mean-(GM)) is used.
+Although absolute error is simple to understand, it does not actually match the structure of floating point numbers and misses the concept of significant figures. The relative error is defined as the absolute error divided by the absolute value of the root and is estimated by | *x*<sub>1</sub> - *x*<sub>2</sub> | / (0.5 | *x*<sub>1</sub> + *x*<sub>2</sub> |). There are several interpretations of the relative error. One interpretation is it measures the number of significant figures to which the root is found. Another intuitive interpretation is it measures how close the ratio *x*<sub>1</sub> / *x*<sub>2</sub> is to 1. To guarantee this error is halved, the [geometric mean (GM)](https://github.com/SimpleArt/solver/wiki/Binary-Search#geometric-mean-gm) is used.
 
 # Order of Convergence
 Let *d<sub>n</sub>* be the number of digits accurate on the *n*th iteration. The order of convergence may be interpreted as
