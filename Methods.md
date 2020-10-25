@@ -1,10 +1,10 @@
-- [General Methodology](https://github.com/SimpleArt/solver/wiki/methods#general-methodology)
-- [Bisection](https://github.com/SimpleArt/solver/wiki/methods#bisection)
-- [False Position](https://github.com/SimpleArt/solver/wiki/methods#false-position)
-- [Muller](https://github.com/SimpleArt/solver/wiki/methods#muller)
-- [Dekker](https://github.com/SimpleArt/solver/wiki/methods#dekker)
-- [Brent](https://github.com/SimpleArt/solver/wiki/methods#brent)
-- [Chandrupatla](https://github.com/SimpleArt/solver/wiki/methods#chandrupatla)
+- [General Methodology](https://github.com/SimpleArt/solver/wiki/Methods#general-methodology)
+- [Binary Search](https://github.com/SimpleArt/solver/wiki/Methods#binary-search)
+- [False Position](https://github.com/SimpleArt/solver/wiki/Methods#false-position)
+- [Muller](https://github.com/SimpleArt/solver/wiki/Methods#muller)
+- [Dekker](https://github.com/SimpleArt/solver/wiki/Methods#dekker)
+- [Brent](https://github.com/SimpleArt/solver/wiki/Methods#brent)
+- [Chandrupatla](https://github.com/SimpleArt/solver/wiki/Methods#chandrupatla)
 
 # General Methodology
 
@@ -14,27 +14,13 @@ Each method returns *t*, which is used to compute the next point with the formul
 
 *x* = *x*<sub>2</sub> + *t* ( *x*<sub>1</sub> - *x*<sub>2</sub> )
 
-Two edge cases are considered.
+Three edge cases are considered.
 
-1. If *x*<sub>1</sub> - *x*<sub>2</sub> leads to overflow, *t* = 0.5 is set to indicated bisection is used, and *x* = 0 is set.
+1. If *x*<sub>1</sub> - *x*<sub>2</sub> leads to overflow, *t* = 0.5 is set to indicated binary search is used, and *x* = 0 is set.
 
-2. If *f* ( *x* ) is infinite, bisection is used because interpolation is unreliable in this situation.
+2. If *f* ( *x* ) is infinite, *t* = 0.5 is set to indicate binary search is used because interpolation is unreliable in this situation.
 
-Except in the first case, when *t* = 0.5 is set, the formula above is used.
-
-### Binary Search
-
-If *t* = 0.5, then an alternation of arithmetic and geometric means is used.
-
-- If arithmetic mean is used, then *x* = 0.5 ( *x*<sub>1</sub> + *x*<sub>2</sub> ) is set.
-- If geometric mean is used, then *x* = sign( *x*<sub>1</sub> ) √( *x*<sub>1</sub> *x*<sub>2</sub> ) is set.
-
-To avoid under-/over-flow, these formulas are rewritten
-
-- 0.5 *x*<sub>1</sub> + 0.5 *x*<sub>2</sub>
-- sign( *x*<sub>1</sub> ) √| *x*<sub>1</sub> | √| *x*<sub>2</sub> |
-
-when needed. If the geometric mean is used and *x*<sub>1</sub>, *x*<sub>2</sub> have different signs, the smaller of the two is replaced by the smallest positive float times the sign of the other before square rooting.
+3. If *t* = 0.5 is set, then [Binary Search](https://github.com/SimpleArt/solver/wiki/Binary-Search) is used.
 
 ### Tolerance
 
@@ -54,16 +40,16 @@ At the end of each iteration, a new value of *t* is chosen. To guarantee converg
   - *t* = 0.5 is forced.
   - This may be run twice in a row if the geometric mean is used first but the interval does not halve.
 
-# Bisection
-*a.k.a. binary search*
+# Binary Search
+*a.k.a. bisection*
 
 *order = 1.000*
 
-A midpoint of the bracketing interval is used to halve either the absolute or relative errors. To halve the absolute error, the traditional arithmetic mean is used. To halve the relative error, the geometric mean is used. To ensure both are eventually halved, the two types of means used are alternated. This combination gives convergence in at most 68 iterations when pure bisection is used and at most 351 iterations when other methods are used as well. The implementation is described above in [General Methodology](https://github.com/SimpleArt/solver/wiki/methods#general-methodology).
+A midpoint of the bracketing interval is used to halve either the absolute or relative errors. To halve the absolute error, the traditional arithmetic mean is used. To halve the relative error, the geometric mean is used. To ensure both are eventually halved, the two types of means used are alternated. See [Binary Search](https://github.com/SimpleArt/solver/wiki/Binary-Search) for more details.
 
 return *t* = 0.5
 
-![Plot of bisection](https://i.imgur.com/CkuSeDd.jpg)
+![Plot of binary search](https://i.imgur.com/CkuSeDd.jpg)
 
 # False Position
 *a.k.a. Regula Falsi and Secant*
@@ -126,7 +112,7 @@ else: return *t* = ( *f* ( *x*<sub>2</sub> ) / ( *f* ( *x*<sub>2</sub> ) - *f* (
 
 *order = 1.731*
 
-When possible, inverse quadratic interpolation through *x*<sub>1</sub>, *x*<sub>2</sub>, and *x*<sub>3</sub> is used. If division by zero would occur, a secant line through *x*<sub>1</sub> and *x*<sub>2</sub> is used instead. Some conditions are then checked to use bisection instead.
+When possible, inverse quadratic interpolation through *x*<sub>1</sub>, *x*<sub>2</sub>, and *x*<sub>3</sub> is used. If division by zero would occur, a secant line through *x*<sub>1</sub> and *x*<sub>2</sub> is used instead. Some conditions are then checked to use binary search instead if interpolation does not appear to be converging fast enough.
 
 *l* = ( *x*<sub>3</sub> - *x*<sub>2</sub> ) / ( *x*<sub>1</sub> - *x*<sub>2</sub> )
 
@@ -146,7 +132,7 @@ if division by zero occurs:
 
 if *t* < 0 or *t* > 1 or either
 
-1. (bisection was last used and *t* | *x*<sub>1</sub> - *x*<sub>2</sub> | > 0.5 | *x*<sub>2</sub> - *x*<sub>3</sub> | )
+1. (binary search was last used and *t* | *x*<sub>1</sub> - *x*<sub>2</sub> | > 0.5 | *x*<sub>2</sub> - *x*<sub>3</sub> | )
 
 2. (interpolation was last used and *t* | *x*<sub>1</sub> - *x*<sub>2</sub> | > 0.5 | *x*<sub>3</sub> - *x*<sub>4</sub> |)
 
@@ -155,3 +141,15 @@ if *t* < 0 or *t* > 1 or either
 return *t*
 
 ![Plot of Brent's method](https://i.imgur.com/6FtwkSd.jpg)
+
+# Chandrupatla
+*order = 1.731*
+
+Chandrupatla's method is very similar to [Brent's method](https://github.com/SimpleArt/solver/wiki/Methods#brent). The main difference is its more intelligent attempt at deciding when to use interpolation or binary search. Often Chandrupatla's method will be found to be more robust than Brent's method because it requires the three points ( *x*<sub>1</sub>, *x*<sub>2</sub>, *x*<sub>3</sub> ) to be close to a straight line in order to use inverse quadratic interpolation.
+
+*ξ* = ( *x*<sub>2</sub> - *x*<sub>1</sub> ) / ( *x*<sub>3</sub> - *x*<sub>1</sub> )
+
+*ϕ* = ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) ) / ( *f* ( *x*<sub>3</sub> ) - *f* ( *x*<sub>1</sub> ) )
+
+- If *ξ*<sup>2</sup> < *ϕ* and ( 1 - *ξ* )<sup>2</sup> < 1 - *ϕ*, then [inverse quadratic interpolation](https://github.com/SimpleArt/solver/wiki/Methods#brent) is used.
+- Otherwise *t* = 0.5 is used to indicate binary search should be used.
