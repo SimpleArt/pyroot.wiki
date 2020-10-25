@@ -1,8 +1,8 @@
-- [Binary Search](https://github.com/SimpleArt/solver/wiki/Binary-Search#Binary-Search)
-- [Double Precision](https://github.com/SimpleArt/solver/wiki/Binary-Search#Double-Precision)
-- [Arithmetic Mean (AM)](https://github.com/SimpleArt/solver/wiki/Binary-Search#Arithmetic-Mean-(AM))
-- [Geometric Mean (GM)](https://github.com/SimpleArt/solver/wiki/Binary-Search#Geometric-Mean-(GM))
-- [Combined Mean](https://github.com/SimpleArt/solver/wiki/Binary-Search#Combined-Mean)
+- [Binary Search](https://github.com/SimpleArt/solver/wiki/Binary-Search#binary-search)
+- [Double Precision](https://github.com/SimpleArt/solver/wiki/Binary-Search#double-precision)
+- [Arithmetic Mean (AM)](https://github.com/SimpleArt/solver/wiki/Binary-Search#arithmetic-mean-am)
+- [Geometric Mean (GM)](https://github.com/SimpleArt/solver/wiki/Binary-Search#geometric-mean-gm)
+- [Combined Mean](https://github.com/SimpleArt/solver/wiki/Binary-Search#combined-mean)
 
 # Binary Search
 [Binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm) is a well-known search algorithm with the fastest worst-case convergence. On every iteration, half of all possible solutions are eliminated. When dealing with root-finding on floats, the [bisection method](https://en.wikipedia.org/wiki/Bisection_method) is often synonymous with binary search, but we wish to dispel this misconception and inform our readers on the necessary precautions taken within our solver software to produce a more accurate representation of binary search, which significantly improves the worst case of several thousands of iterations to only about 350 iterations.
