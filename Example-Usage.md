@@ -10,11 +10,12 @@ Extreme values: -1.6 and 0.6
 
 ```python
 >>> import solver
+>>> solver.print_result = True
+>>> solver.print_iterations = True
+>>> inf = float('inf')
 >>> def f(x):
 ...     return (x+1.6)*(x+1.6)*(x-1.7)
 ... 
->>> solver.print_result = True
->>> solver.print_iterations = True
 ```
 
 ### Root In
