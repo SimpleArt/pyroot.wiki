@@ -10,7 +10,7 @@
 
 # General Methodology
 
-### Next Computed point.
+### Next Computed Point
 
 Each method returns *t*, which is used to compute the next point with the formula
 
@@ -171,7 +171,7 @@ The Quadratic Safe method is a modification of [Chandrupatla's method](https://g
 
 *y* = ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) ) / ( *f* ( *x*<sub>3</sub> ) - *f* ( *x*<sub>1</sub> ) )
 
-- If *y*<sup>2</sup> < *x* and ( 1 - *y* )<sup>2</sup> < 1 - *x*, then [quadratic interpolation](https://github.com/SimpleArt/solver/wiki/Methods#muller) is used.
+- If *y*<sup>2</sup> < *x* and ( 1 - *y* )<sup>2</sup> < 1 - *x*, then [quadratic interpolation](https://github.com/SimpleArt/solver/wiki/Methods#muller) is used. Unlike Muller's method, an additional iteration of Newton's method is used because it is more likely that the quadratic root is accurate.
 - Otherwise *t* = 0.5 is used to indicate binary search should be used.
 
 The closer the points ( *x*<sub>1</sub>, *x*<sub>2</sub>, *x*<sub>3</sub> ) form a straight line, the closer the point ( *x*, *y* ) will be to the straight line *y* = *x*. The Quadratic Safe method accepts interpolation if ( *x*, *y* ) lies in the shaded region in the graph below.
@@ -181,7 +181,7 @@ The closer the points ( *x*<sub>1</sub>, *x*<sub>2</sub>, *x*<sub>3</sub> ) form
 # Chandrupatla Mixed
 *order = 1.731*
 
-The Chandrupatla Mixed method is a combination of [Chandrupatla's method](https://github.com/SimpleArt/solver/wiki/Methods#chandrupatla) with [Quadratic Safe](https://github.com/SimpleArt/solver/wiki/Methods#muller). Both the quadratic and inverse quadratic inequalities are tested to see if any interpolation is possible. If both interpolations are possible, the one which is closer to being an equality is used.
+The Chandrupatla Mixed method is a combination of [Chandrupatla's method](https://github.com/SimpleArt/solver/wiki/Methods#chandrupatla) with [Quadratic Safe](https://github.com/SimpleArt/solver/wiki/Methods#quadratic-safe). Both the quadratic and inverse quadratic inequalities are tested to see if any interpolation is possible. If both interpolations are possible, the one which is closer to being an equality is used.
 
 - If only [inverse quadratic interpolation](https://github.com/SimpleArt/solver/wiki/Methods#chandrupatla) can be used, then it is used.
 - If only [quadratic interpolation](https://github.com/SimpleArt/solver/wiki/Methods#quadratic-safe) can be used, then it is used.
@@ -189,3 +189,5 @@ The Chandrupatla Mixed method is a combination of [Chandrupatla's method](https:
   - inverse quadratic interpolation is used if ( *x* - *y*<sup>2</sup>) ( 1 - *x* - ( 1 - *y* )<sup>2</sup> ) < 1.5 ( *y* - *x*<sup>2</sup>) ( 1 - *y* - ( 1 - *x* )<sup>2</sup> ).
   - quadratic interpolation is used otherwise.
 - If no interpolation can be used, *t* = 0.5 is used to indicate binary search should be used.
+
+Like with [Quadratic Safe](https://github.com/SimpleArt/solver/wiki/Methods#quadratic-safe), 3 iterations of Newton's methods is used to find the root of the interpolating quadratic because it can be expected that the root is accurate.
