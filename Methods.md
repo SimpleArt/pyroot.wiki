@@ -16,31 +16,31 @@ Each method returns *t*, which is used to compute the next point with the formul
 
 *x* = *x*<sub>2</sub> + *t* ( *x*<sub>1</sub> - *x*<sub>2</sub> )
 
-Three edge cases are considered.
-
-1. If *x*<sub>1</sub> - *x*<sub>2</sub> leads to overflow, *t* = 0.5 is set to indicated binary search is used, and *x* = 0 is set.
-
-2. If *f* ( *x* ) is infinite, *t* = 0.5 is set to indicate binary search is used because interpolation is unreliable in this situation.
-
-3. If *t* = 0.5 is set, then [Binary Search](https://github.com/SimpleArt/solver/wiki/Binary-Search) is used.
+If *t* = 0.5 is set, then [Binary Search](https://github.com/SimpleArt/solver/wiki/Binary-Search) is used instead.
 
 ### Tolerance
 
 Finally, an adjustment is made so that searching over intervals smaller than the desired error is avoided. This is done by rounding towards the midpoint of the interval.
 
-*x* = *x* + 0.25 ( *error* + 10<sup>-14</sup> | *x* | ) sign( ( *x*<sub>1</sub> - *x* ) + ( *x*<sub>2</sub> - *x* ) )
+*x* = *x* + 0.25 ( *error*<sub>abs</sub> + *error*<sub>rel</sub> | *x* | ) sign( ( *x*<sub>1</sub> - *x* ) + ( *x*<sub>2</sub> - *x* ) )
 
 ### Guaranteed Convergence
 
-At the end of each iteration, a new value of *t* is chosen. To guarantee convergence, several additional measures are checked.
+At the end of each iteration, a new value of *t* is chosen. To guarantee convergence, several additional measures are checked. The bracketing interval is said to fail to bisect if
 
-- If the bracketing interval fails to halve for 3 iterations, then
-  - The Illinois method is tried by using 0.25 *f* ( *x*<sub>1</sub> ).
-  - If a quarter of the limit of iterations for the given method are used up, or the Illinois method has no effect, then *t* is quadrupled.
+- *x* / *y* < 1/8 where | *x* | < | *y* | are the bracketing points.
+- Binary search is not used and | *x* - *y* | does not decrease by a factor of 1/2.
+- [Geometric Mean](https://github.com/SimpleArt/solver/wiki/Binary-Search#geometric-mean) is used and | *x* - *y* | does not decrease by a factor of 3/4.
+
+Otherwise the bracketing interval succeeds to bisect. If the bracketing interval fails to bisect for:
+
+- 3 iterations, then
+  - The Illinois method is tried by using 0.5 *f* ( *x*<sub>1</sub> ).
+  - If a quarter of the limit of iterations for the given method are used up, or the Illinois method has no effect, then *t* is doubled.
+    - If *t* ≥ 1, then *t* is decreased by 1.
   - If *t* > 0.5, then *t* = 0.5 to avoid going too far.
-- If the bracketing interval fails to halve for 4 iterations, or *t* is out of bounds, then
+- More than 3 iterations, or *t* is out of bounds, then
   - *t* = 0.5 is forced.
-  - This may be run twice in a row if the geometric mean is used first but the interval does not halve.
 
 # Binary Search
 *a.k.a. bisection*
