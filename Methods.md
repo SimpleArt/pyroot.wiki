@@ -5,6 +5,8 @@
 - [Dekker](https://github.com/SimpleArt/solver/wiki/Methods#dekker)
 - [Brent](https://github.com/SimpleArt/solver/wiki/Methods#brent)
 - [Chandrupatla](https://github.com/SimpleArt/solver/wiki/Methods#chandrupatla)
+- [Quadratic Safe](https://github.com/SimpleArt/solver/wiki/Methods#quadratic-safe)
+- [Chandrupatla Mixed](https://github.com/SimpleArt/solver/wiki/Methods#chandrupatla-mixed)
 
 # General Methodology
 
@@ -145,11 +147,45 @@ return *t*
 # Chandrupatla
 *order = 1.731*
 
-Chandrupatla's method is very similar to [Brent's method](https://github.com/SimpleArt/solver/wiki/Methods#brent). The main difference is its more intelligent attempt at deciding when to use interpolation or binary search. Often Chandrupatla's method will be found to be more robust than Brent's method because it requires the three points ( *x*<sub>1</sub>, *x*<sub>2</sub>, *x*<sub>3</sub> ) to be close to a straight line in order to use inverse quadratic interpolation.
+Chandrupatla's method is very similar to [Brent's method](https://github.com/SimpleArt/solver/wiki/Methods#brent). The main difference is its more intelligent attempt at deciding when to use interpolation or binary search. Often Chandrupatla's method will be found to be more robust than Brent's method because it requires the three points ( *x*<sub>1</sub>, *x*<sub>2</sub>, *x*<sub>3</sub> ) to be close to a straight line in order to use inverse quadratic interpolation. This is done by first rescaling *x* and *y* so that the points lie in the unit square:
 
-*ξ* = ( *x*<sub>2</sub> - *x*<sub>1</sub> ) / ( *x*<sub>3</sub> - *x*<sub>1</sub> )
+*x* = ( *x*<sub>2</sub> - *x*<sub>1</sub> ) / ( *x*<sub>3</sub> - *x*<sub>1</sub> )
 
-*ϕ* = ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) ) / ( *f* ( *x*<sub>3</sub> ) - *f* ( *x*<sub>1</sub> ) )
+*y* = ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) ) / ( *f* ( *x*<sub>3</sub> ) - *f* ( *x*<sub>1</sub> ) )
 
-- If *ξ*<sup>2</sup> < *ϕ* and ( 1 - *ξ* )<sup>2</sup> < 1 - *ϕ*, then [inverse quadratic interpolation](https://github.com/SimpleArt/solver/wiki/Methods#brent) is used.
+- If *x*<sup>2</sup> < *y* and ( 1 - *x* )<sup>2</sup> < 1 - *y*, then [inverse quadratic interpolation](https://github.com/SimpleArt/solver/wiki/Methods#brent) is used.
 - Otherwise *t* = 0.5 is used to indicate binary search should be used.
+
+The closer the points ( *x*<sub>1</sub>, *x*<sub>2</sub>, *x*<sub>3</sub> ) form a straight line, the closer the point ( *x*, *y* ) will be to the straight line *y* = *x*. Chandrupatla's method accepts interpolation if ( *x*, *y* ) lies in the shaded region in the graph below.
+
+![Plot of Chandrupatla's acceptance region](https://i.imgur.com/3hIDaE7.jpg)
+
+# Quadratic Safe
+*a.k.a. Chandrupatla quadratic, Chandrupatla Muller, and Muller safe*
+
+*order = 1.731*
+
+The Quadratic Safe method is a modification of [Chandrupatla's method](https://github.com/SimpleArt/solver/wiki/Methods#chandrupatla) to fit [Muller's method](https://github.com/SimpleArt/solver/wiki/Methods#muller). The same rescaling is used, but instead of testing for inverse quadratic inequalities, quadratic inequalities are used.
+
+*x* = ( *x*<sub>2</sub> - *x*<sub>1</sub> ) / ( *x*<sub>3</sub> - *x*<sub>1</sub> )
+
+*y* = ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) ) / ( *f* ( *x*<sub>3</sub> ) - *f* ( *x*<sub>1</sub> ) )
+
+- If *y*<sup>2</sup> < *x* and ( 1 - *y* )<sup>2</sup> < 1 - *x*, then [quadratic interpolation](https://github.com/SimpleArt/solver/wiki/Methods#muller) is used.
+- Otherwise *t* = 0.5 is used to indicate binary search should be used.
+
+The closer the points ( *x*<sub>1</sub>, *x*<sub>2</sub>, *x*<sub>3</sub> ) form a straight line, the closer the point ( *x*, *y* ) will be to the straight line *y* = *x*. The Quadratic Safe method accepts interpolation if ( *x*, *y* ) lies in the shaded region in the graph below.
+
+![Plot of Quadratic Safe's acceptance region](https://i.imgur.com/9wPyEDx.jpg)
+
+# Chandrupatla Mixed
+*order = 1.731*
+
+The Chandrupatla Mixed method is a combination of [Chandrupatla's method](https://github.com/SimpleArt/solver/wiki/Methods#chandrupatla) with [Quadratic Safe](https://github.com/SimpleArt/solver/wiki/Methods#muller). Both the quadratic and inverse quadratic inequalities are tested to see if any interpolation is possible. If both interpolations are possible, the one which is closer to being an equality is used.
+
+- If only [inverse quadratic interpolation](https://github.com/SimpleArt/solver/wiki/Methods#chandrupatla) can be used, then it is used.
+- If only [quadratic interpolation](https://github.com/SimpleArt/solver/wiki/Methods#quadratic-safe) can be used, then it is used.
+- If both can be used:
+  - inverse quadratic interpolation is used if ( *x* - *y*<sup>2</sup>) ( 1 - *x* - ( 1 - *y* )<sup>2</sup> ) < 1.5 ( *y* - *x*<sup>2</sup>) ( 1 - *y* - ( 1 - *x* )<sup>2</sup> ).
+  - quadratic interpolation is used otherwise.
+- If no interpolation can be used, *t* = 0.5 is used to indicate binary search should be used.
