@@ -29,7 +29,11 @@ The arithmetic mean, as used in bisection, is guaranteed to halve the [absolute 
 
 AM( *x*, *y* ) = 0.5 ( *x* + *y* )
 
-and is quite easy to use.
+and is quite easy to use. We use an altered version when *x* / *y* < 1/8 and | *x* | < | *y* |:
+
+AM( *x*, *y* ) = 0.75 *x* + 0.25 *y*
+
+which simulates the original speed of bisection when GM is used with AM alternatingly.
 
 # Geometric Mean (GM)
 The geometric mean is guaranteed to "halve" the [relative error](https://github.com/SimpleArt/solver/wiki/Error-and-Convergence#Relative-Error). Its formula is given by
@@ -41,7 +45,10 @@ It's worth noting that the square root is used here, and depending on the applic
 # Combined Mean
 Although in theory the use of GM is an interesting idea, it cannot be expected that the root will lie more heavily on one side of the interval just because there are more doubles near 0. To simultaneously allow for a fast search through all doubles without ignoring the reality that the distribution of roots need not depend on the distribution of doubles themselves, a combination of both AM and GM is used.
 
-- To ensure both are considered, AM and GM are initially alternated in usage. If GM is used and the absolute error does not decrease by a factor of 0.75, it is considered a failure to bisect the interval. If GM is used and the absolute error decreases by a factor of 0.25, it is considered a success and GM is used again next time binary search is tried.
-- To ensure GM is not used unnecessarily due to higher arithmetic complexity, AM is the only mean used once *x* / *y* > 0.5 with | *x* | < | *y* |.
+- To ensure both are considered, AM and GM are initially alternated in usage.
+  - If AM is used and *x* / *y* > 0.25 with | *x* | < | *y* | then the altered AM with heavy weighting towards *x* is used and then swapped to GM.
+  - If GM is used and the absolute error does not decrease by a factor of 0.75, it is considered a failure to bisect the interval and swapped with AM.
+  - If GM is used and the absolute error decreases by a factor of 0.125, it is considered a success and GM is used again next time binary search is tried.
+- To ensure GM is not used unnecessarily due to higher arithmetic complexity, AM is the only mean used once *x* / *y* > 0.25 with | *x* | < | *y* |.
 
-This combination guarantees both the absolute and relative errors are rapidly decreasing, and hence convergence may be guaranteed in roughly 64 iterations. Due to some potentially nuanced details, such as the introduction of tolerance into the system, our binary search procedure may actually take up to 70 iterations to converge. With default settings, this leads to about 150 iterations at worst to converge when combined with other methods. Without default settings, this leads to about 350 iterations at worst to converge when combined with other methods.
+This combination guarantees both the absolute and relative errors are rapidly decreasing, and hence convergence may be guaranteed in roughly 70 iterations. With default settings, this leads to about 150 iterations at worst to converge when combined with other methods. Without default settings, this leads to about 350 iterations at worst to converge when combined with other methods.
