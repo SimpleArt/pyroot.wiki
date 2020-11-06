@@ -32,9 +32,9 @@ Shared properties of these methods are as follows:
 
 # [Usage](https://github.com/SimpleArt/solver/wiki/Example-Usage)
 
-`solver.root_in(f, x1, x2, {method, iterations, error, f1, f2})`
+`solver.root_in(f, x1, x2, {method, iterations, abs_err_1, rel_err_1, abs_err_2, rel_err_2, f1, f2})`
 
-`solver.optimize(g, x1, x2, {method, iterations, error, f})`
+`solver.optimize(g, x1, x2, {method, iterations, abs_err_1, rel_err_1, abs_err_2, rel_err_2, f})`
 
 `@params`
 - `g`: the searched function for the local extrema.
@@ -42,23 +42,34 @@ Shared properties of these methods are as follows:
 - `x1, x2`: initial bracket.
 - `method`: string name of the method used for `solver.root_in`.
 - `iterations`: limit on the number of iterations before binary search is used instead of the chosen method.
-- `error`: desired error of `|x1-x2|`.
+- `abs_err_1`: desired absolute error of `|x1-x2|`.
+- `rel_err_1`: desired relative error of `|x1-x2|`.
+- `abs_err_2, rel_err_1`: initial errors used for tolerance.
 - `f1, f2`: optional initial values of `f(x1)` and `f(x2)`.
 
-To enable/disable printed iterations, set `solver.print_flag = True/False`.
+Options which can be enabled/disabled for additional usage:
+
+- `solver.print_iterations = True` to see intermediate iterations.
+- `solver.print_result = True` to see final result.
+- `solver.return_iterations` to return the number of iterations instead of the root. (For testing.)
 
 `@methods`
 ```python
 bracketing_method_dict = {
-    'bisection'      : bisection,
-    'binary search'  : bisection,
-    'regula falsi'   : secant,
-    'false position' : secant,
-    'secant'         : secant,
-    'muller'         : newton_quadratic,
-    'quadratic'      : newton_quadratic,
-    'dekker'         : dekker,
-    'brent'          : brent,
-    'chandrupatla'   : chandrupatla  # default
+    'bisection'              : bisection,
+    'binary search'          : bisection,
+    'regula falsi'           : secant,
+    'false position'         : secant,
+    'secant'                 : secant,
+    'muller'                 : newton_quadratic,
+    'quadratic'              : newton_quadratic,
+    'dekker'                 : dekker,
+    'brent'                  : brent,
+    'iq'                     : brent,
+    'inverse quadratic'      : brent,
+    'chandrupatla'           : chandrupatla,
+    'chandrupatla quadratic' : chandrupatla_quadratic,
+    'quadratic safe'         : chandrupatla_quadratic,
+    'chandrupatla mixed'     : chandrupatla_mixed       # default
 }
 ```
