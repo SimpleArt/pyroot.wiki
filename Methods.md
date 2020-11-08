@@ -181,13 +181,18 @@ The closer the points ( *x*<sub>1</sub>, *x*<sub>2</sub>, *x*<sub>3</sub> ) form
 # Chandrupatla Mixed
 *order = 1.731*
 
-The Chandrupatla Mixed method is a combination of [Chandrupatla's method](https://github.com/SimpleArt/solver/wiki/Methods#chandrupatla) with [Quadratic Safe](https://github.com/SimpleArt/solver/wiki/Methods#quadratic-safe). Both the quadratic and inverse quadratic inequalities are tested to see if any interpolation is possible. If both interpolations are possible, the one which is closer to being an equality is used.
+The Chandrupatla Mixed method is a combination of [Chandrupatla's method](https://github.com/SimpleArt/solver/wiki/Methods#chandrupatla) with [Quadratic Safe](https://github.com/SimpleArt/solver/wiki/Methods#quadratic-safe). This is done by diagonally dividing the unit square into 4 diagonal quadrants, and then choosing the method which is most accepting in that quadrant.
 
-- If only [inverse quadratic interpolation](https://github.com/SimpleArt/solver/wiki/Methods#chandrupatla) can be used, then it is used.
-- If only [quadratic interpolation](https://github.com/SimpleArt/solver/wiki/Methods#quadratic-safe) can be used, then it is used.
-- If both can be used:
-  - inverse quadratic interpolation is used if ( *x* - *y*<sup>2</sup>) ( 1 - *x* - ( 1 - *y* )<sup>2</sup> ) < 1.5 ( *y* - *x*<sup>2</sup>) ( 1 - *y* - ( 1 - *x* )<sup>2</sup> ).
-  - quadratic interpolation is used otherwise.
-- If no interpolation can be used, *t* = 0.5 is used to indicate binary search should be used.
+*x* = ( *x*<sub>2</sub> - *x*<sub>1</sub> ) / ( *x*<sub>3</sub> - *x*<sub>1</sub> )
+
+*y* = ( *f* ( *x*<sub>2</sub> ) - *f* ( *x*<sub>1</sub> ) ) / ( *f* ( *x*<sub>3</sub> ) - *f* ( *x*<sub>1</sub> ) )
+
+- If *y* ( 1 - *y* ) < *x* ( 1 - *x* ), then Quadratic Safe is used.
+
+- Otherwise Chandrupatla's method is used.
 
 Like with [Quadratic Safe](https://github.com/SimpleArt/solver/wiki/Methods#quadratic-safe), 3 iterations of Newton's methods is used to find the root of the interpolating quadratic because it can be expected that the root is accurate.
+
+The region of acceptance for interpolation is shown as an overlap of Chandrupatla's and Quadratic Safe's. It can be seen that Chandrupatla's method is used when on the left or right sides, while Quadratic Safe is used when on the upper and lower sides of the unit square.
+
+![Plot of Chandrupatla Mixed's acceptance region](https://i.imgur.com/6LBdfRs.jpg)
