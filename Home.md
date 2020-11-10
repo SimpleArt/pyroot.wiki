@@ -4,7 +4,7 @@ The purpose of this package is to provide methods that give solutions to two mai
 
 **Root-finding** is the task of solving *f* ( *x* ) = 0. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) has different signs at those points. Roots which do not have this behavior cannot be found with guaranteed convergence, but optimization allows one to find how close *f* ( *x* ) can get to 0.
 
-**Optimization** is the task of finding extreme values, a.k.a. local extrema, of *f* ( *x* ), which is when *f* ( *x* + d*x* ) ≈ *f* ( *x* - d*x* ) for very small d*x*. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) is increasing on one side and decreasing on the other. This is measured either by a given derivative function or an estimate using *f* ( *x* + d*x* ) - *f* ( *x* - d*x* ). To find the extrema, root-finding is then used.
+**Optimization** is the task of finding extreme values, a.k.a. local extrema, of *f* ( *x* ), which is a solution to *f* ( *x* + d*x* ) = *f* ( *x* - d*x* ) as d*x* approaches 0. This may be estimated by taking very small d*x*, based on the desired error. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) is increasing on one side and decreasing on the other. This is measured either by a given derivative function or an estimate using *f* ( *x* + d*x* ) - *f* ( *x* - d*x* ). To find the extrema, root-finding is then used.
 
 # Example
 
@@ -32,9 +32,9 @@ Shared properties of these methods are as follows:
 
 # [Usage](https://github.com/SimpleArt/solver/wiki/Example-Usage)
 
-`solver.root_in(f, x1, x2, {method, iterations, abs_err_1, rel_err_1, abs_err_2, rel_err_2, f1, f2})`
+`solver.root_in(f, x1, x2, {method, iterations, abs_err_1, rel_err_1, abs_err_2, rel_err_2, safe_start, f1, f2})`
 
-`solver.optimize(g, x1, x2, {method, iterations, abs_err_1, rel_err_1, abs_err_2, rel_err_2, f})`
+`solver.optimize(g, x1, x2, {method, iterations, abs_err_1, rel_err_1, abs_err_2, rel_err_2, safe_start, f})`
 
 `@params`
 - `g`: the searched function for the local extrema.
@@ -45,6 +45,7 @@ Shared properties of these methods are as follows:
 - `abs_err_1`: desired absolute error of `|x1-x2|`.
 - `rel_err_1`: desired relative error of `|x1-x2|`.
 - `abs_err_2, rel_err_1`: initial errors used for tolerance.
+- `safe_start`: use bisection if True (recommended) or secant if False on the first iteration.
 - `f1, f2`: optional initial values of `f(x1)` and `f(x2)`.
 
 Options which can be enabled/disabled for additional usage:
