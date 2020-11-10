@@ -18,7 +18,7 @@ Bracketing methods are frequently used to give safe guaranteed convergence to po
 
 *f* ( *x* ) = *x*<sup>5</sup> + *x* + *a*
 
-The unique root may be easily bounded by -inf and inf. Tighter bounds may be given by 0 and -2a.
+The unique root may be easily bounded by -inf and inf. Tighter bounds may be given by 0 and -*a*.
 
 ```python
 >>> bring_radical_inf = lambda a: solver.root_in(lambda x: (x*x*x*x+1)*x+a, -inf, inf)
