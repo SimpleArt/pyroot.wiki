@@ -1,116 +1,160 @@
-Example usage with *f* ( *x* ) = ( *x* + 1.6 )<sup>2</sup> ( *x* - 1.7 )
+Root-finding has many applications. Usually it is used to solve equations or invert functions. Some examples are shown below.
 
-![Plot of (x+1.6)^2 (x-1.7)](https://i.imgur.com/nrIDo0c.jpg)
+## Setup
 
-Roots: -1.6 and 1.7
-
-Extreme values: -1.6 and 0.6
-
-### Setup
+To setup the solver, run the following.
 
 ```python
->>> import solver
->>> solver.print_result = True
->>> solver.print_iterations = True
+>>> import solver, math
+>>> solver.print_iterations = True  # Print intermediate iterations
+>>> solver.print_result = True  # Print final result
 >>> inf = float('inf')
->>> def f(x):
-...     return (x+1.6)*(x+1.6)*(x-1.7)
-... 
+>>> nan = float('nan')
 ```
 
-Remark: Root-finding for polynomials can be done with infinite bounds when written with products, such as with [Horner's method](https://en.wikipedia.org/wiki/Horner's_method). This is recommended because python does not natively support exponentiation with infinite floats but does support multiplication with infinite floats.
+### [Bring Radical](https://en.wikipedia.org/wiki/Bring_radical)
 
-### Root In
+Bracketing methods are frequently used to give safe guaranteed convergence to polynomial roots. The Bring radical of *a* is given by the root of the following function:
 
-Notice that *f* (-∞) = -∞ and *f* (∞) = ∞, so [-∞, ∞] gives a bracket for a root.
+*f* ( *x* ) = *x*<sup>5</sup> + *x* + *a*
+
+The unique root may be easily bounded by -inf and inf. Tighter bounds may be given by 0 and -2a.
 
 ```python
->>> solver.root_in(f, -inf, inf)f(0.0)  = -4.352
-f(4.505468419248679e+307)       = inf
-f(0.0025)       = -4.359190609375
-f(1.1291830225742e+307)         = inf
-f(1.6843663460489842e+152)      = inf
-f(6.505379898724002e+74)        = 2.7530746671352976e+224
-f(1.2784705175366765e+36)       = 2.0896432671940941e+108
-f(5.6676072124069576e+16)       = 1.8205358390875661e+50
-f(11933126.867465097)   = 1.6992717138572353e+21
-f(173.15609571667392)   = 5236216.524474473
-f(0.6620888083132845)   = -5.3110390800062435
-f(43.89755451174195)    = 87350.09686050158
-f(5.407088939301177)    = 182.01545491696888
-f(1.899311881146596)    = 2.440610586579614
-f(1.2807003447299403)   = -3.4795307151213124
-f(1.5900061129382683)   = -1.1193130839546663
-f(1.7076374429098702)   = 0.08355718031034175
-f(1.6998989743244017)   = -0.0011001022474606535
-f(1.7000000586678332)   = 6.388927268977967e-07
-f(1.6999999999999644)   = -3.868905196213662e-13
-f(1.7000000000000066)   = 7.254197242900803e-14
-f(1.6999999999999933)   = -7.254197242900745e-14
+>>> bring_radical_inf = lambda a: solver.root_in(lambda x: (x*x*x*x+1)*x+a, -inf, inf)
+>>> bring_radical = lambda a: solver.root_in(lambda x: (x*x*x*x+1)*x+a, 0, -a)
+```
+
+Note that *f* ( *x* ) is written using [Horner's method](https://en.wikipedia.org/wiki/Horner%27s_method). This is useful to ensure evaluation at infinite is accurate.
+
+An example using each:
+
+```python
+>>> bring_radical_inf(3)
+f(0.0)  = 3.0
+f(-4.505468419248679e+307)      = -inf
+f(-0.0025)      = 2.9974999999999024
+f(-1.1291830225742e+307)        = -inf
+f(-1.6843663460489842e+152)     = -inf
+f(-6.505379898724002e+74)       = -inf
+f(-1.2784705175366765e+36)      = -3.4154944711146534e+180
+f(-5.6676072124069576e+16)      = -5.847883625645094e+83
+f(-11933126.867465097)  = -2.4197544060825347e+35
+f(-173.15609571667392)  = -155664264818.58813
+f(-0.6620888083132845)  = 2.2106836212135605
+f(-43.89755451174195)   = -163005306.60992673
+f(-5.407088939301177)   = -4624.275387295657
+f(-1.899311881146596)   = -23.61549617872235
+f(-1.2807003447299403)  = -1.7260843411750422
+f(-0.9713945765216124)  = 1.163680579339632
+f(-1.1205732993807247)  = 0.11256990907431952
+f(-1.132603063658971)   = 0.0036426287128219492
+f(-1.132998420652634)   = -7.89739319895233e-06
+f(-1.13299756595887)    = -6.818980935463514e-10
+f(-1.13299756588506)    = 4.884981308350689e-14
+f(-1.1329975658850706)  = -4.884981308350689e-14
 22th iteration:
-f(1.7000000000000002) = 2.4180657476335915e-15
+f(-1.1329975658850653) = 0.0
+-1.1329975658850653
+>>> 
+>>> bring_radical(3)
+f(-0.754375)    = 2.0013177038552468
+f(-1.8771875)   = -22.186972519016408
+f(-1.3157812500000001)  = -2.259613797904356
+f(-1.035078125)         = 0.7767872505051288
+f(-1.1251393585452856)  = 0.07171176698213078
+f(-1.1328054826463587)  = 0.001774162088964637
+f(-1.1330057406226393)  = -7.552914171693459e-05
+f(-1.1329975663169798)  = -3.990551888932714e-09
+f(-1.13299756588506)    = 4.884981308350689e-14
+f(-1.1329975658850706)  = -4.884981308350689e-14
+10th iteration:
+f(-1.1329975658850653) = 0.0
+-1.1329975658850653
 ```
 
-### Optimize
-Note: *f* refers to the derivative when printing with optimization. *g* refers to the original function, who's final value is shown.
+### Inverse of [Arithmetic-Geometric Mean](https://en.wikipedia.org/wiki/Arithmetic%E2%80%93geometric_mean)
 
-Notice that *f* ( *x* ) is increasing at ±∞ but decreasing at 0, so [0, ∞] and [0, -∞] give brackets for extreme values.
+In many cases, such as with the Bring radical, Newton's method may be used. In some cases, however, the function is not differentiable or the derivative cannot be found easily. The solution to
 
-For the first bracket, we converge to roughly 0.6, a local minimum.
+agm( 1, *x* ) = *a*, *a* > 0
+
+is one such example, where agm is the Arithmetic-Geometric Mean.
+
+We may define the agm as follows:
 
 ```python
->>> solver.optimize(f, 0, inf)
-f(4.494232848391372e+307)       = inf
-f(2.5e-09)      = -5.759999943677485e-08
-f(1.1235582149067385e+307)      = inf
-f(1.6759759996227046e+149)      = inf
-f(2.0469342979212746e+70)       = 5.145919196805451e+203
-f(7.153555598714436e+30)        = 2.196428755296863e+85
-f(133730658736.90121)   = 1.4349745676891279e+26
-f(18.28460140679335)    = 0.0004068872485731845
-f(0.00021380498769726905)       = -5.7599481628756166e-08
-f(4.571310719367387)    = 8.192565289277809e-06
-f(0.03126290442866913)  = -5.740585162783418e-08
-f(1.1662748635790359)   = 2.0360452435141951e-07
-f(0.19094800531735398)  = -5.234865696479574e-08
-f(0.6786114344481949)   = 1.804086835477392e-08
-f(0.6048443839422827)   = 1.0284919582659313e-09
-f(0.6000438260723445)   = 9.256595490114705e-12
-f(0.6000000202459335)   = 5.329070518200751e-15
-f(0.5999999910108114)   = 8.881784197001252e-16
-f(0.3954739981640827)   = -3.4171780960434717e-08
-f(0.5999999847484128)   = 0.0
-20th iteration:
-f(0.5999999847484128) = 0.0
-
-g(0.5999999847484128)   = -5.323999999999998
+>>> def bigsqrt(x):
+...     if x < 0: return nan
+...     elif x == inf: return inf
+...     else: return math.sqrt(x)
+...
+>>> def agm(x, y):
+...     if x < 0 or y < 0: return nan
+...     if x == 0 or y == 0: return 0
+...     if x == inf or y == inf: return inf
+...     while abs(x-y) > 1e-15 * x:
+...         # Written this way to handle really big values
+...         x, y = x/2+y/2, bigsqrt(x)*bigsqrt(y)
+...     return x
+...
 ```
 
-For the second bracket, we converge to roughly -1.6, a double root.
+Some special values are given by
+
+agm( 1, 0 ) = 0
+
+agm( 1, inf ) = inf
+
+and the tight bound
+
+agm( 1, *a*<sup>2</sup> ) ≥ *a*
+
+The inverse agm may be solved for with the following:
 
 ```python
->>> solver.optimize(f, 0, -inf)
-f(-4.494232848391372e+307)      = inf
-f(-2.5e-09)     = -5.759999943677485e-08
-f(-1.1235582149067385e+307)     = inf
-f(-1.6759759996227046e+149)     = inf
-f(-2.0469342979212746e+70)      = 5.145919196805451e+203
-f(-7.153555598714436e+30)       = 2.196428755296863e+85
-f(-133730658736.90121)  = 1.4349745705714317e+26
-f(-18.28460140679335)   = 0.00036457390069699613
-f(-0.00021380498769726905)      = -5.762514376783656e-08
-f(-4.571310719367387)   = 5.136382199566469e-06
-f(-0.03126290442866913)         = -6.127468399341751e-08
-f(-1.1662748635790359)  = -9.957210611588607e-08
-f(-2.8687927914732114)  = 1.0216350432301624e-06
-f(-2.0175338275261234)  = 1.9787337746102196e-07
-f(-1.6374001446201993)  = 1.3241714473186117e-08
-f(-1.5914862952910631)  = -2.901065326388428e-09
-f(-1.5999759160895521)  = -8.265431039916706e-12
-f(-1.6000000157038492)  = 5.389561119853343e-15
-f(-1.5999999934999831)  = -2.2308057761195408e-15
+>>> inv_agm_inf = lambda a: solver.root_in(lambda x: agm(1, x)-a, 0, inf)
+>>> inv_agm = lambda a: solver.root_in(lambda x: agm(1, x)-a, 0, a*a)
+```
+
+An example:
+
+```python
+>>> inv_agm_inf(3.14)
+f(4.505468419248679e+307)       = 9.970866039465392e+304
+f(0.0025)       = -2.9270906023588235
+f(1.1291830225742e+307)         = 2.5038297684899843e+304
+f(1.6843663460489842e+152)      = 7.518590006711519e+149
+f(6.505379898724002e+74)        = 5.884603431514655e+72
+f(1.2784705175366765e+36)       = 2.375884372986266e+34
+f(5.6676072124069576e+16)       = 2227756965607895.2
+f(11933126.867465097)   = 1060139.4547419841
+f(173.15609571667392)   = 38.44574173071693
+f(0.6620888083132845)   = -2.317656493551202
+f(43.89755451174195)    = 10.20072377617062
+f(5.407088939301177)    = -0.39314755787541467
+f(15.0697795957424)     = 2.6301647864855178
+f(6.622904103417896)    = 0.022113618751251618
+f(6.538371832193484)    = -0.006267741940221949
+f(6.557021171454783)    = -4.928150141303433e-07
+f(6.5570226383011825)   = -3.184119634624949e-13
+f(6.557022638302149)    = 6.661338147750939e-15
+f(6.557022638302111)    = -5.773159728050814e-15
 19th iteration:
-f(-1.5999999999999996) = -1.1725941672984492e-22
-
-g(-1.5999999999999996)  = -6.508102468073347e-31
+f(6.557022638302128) = -4.440892098500626e-16
+6.557022638302128
+>>> 
+>>> inv_agm(3.14)
+f(2.47356225)   = -1.48624824911884
+f(6.228814351325186)    = -0.1107902057554524
+f(6.5706079034066525)   = 0.004563351052125686
+f(6.557029234043282)    = 2.2159633128460143e-06
+f(6.55702263833039)     = 9.495071395804189e-12
+f(6.55702263830211)     = -5.773159728050814e-15
+f(6.557022638302145)    = 5.773159728050814e-15
+7th iteration:
+f(6.5570226383021275) = -4.440892098500626e-16
+6.5570226383021275
 ```
+
+
