@@ -20,13 +20,10 @@ It is simple enough to bound the solution by 1/e and *a*. An estimate of the sol
 ...         res = bigpow(x, -a)
 ...         if res == 0: return inf
 ...         else: return 1/res
-...     elif a < 1:
+...     elif a < 1 or x < solver.realmax**(1/a):
 ...         return x**a
 ...     else:
-...         if x < solver.realmax**(1/a):
-...             return x**a
-...         else:
-...             return inf
+...         return inf
 ... 
 >>> ssqrt = lambda a: solver.root_in(lambda x: bigpow(x, x)-a, 1/math.e, a, x = math.log(1+a))
 >>> 
