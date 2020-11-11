@@ -1,8 +1,6 @@
 It may be necessary for some usage to define mathematical operations, such as exponentiation, over intervals beyond their usual domain. This is especially the case when one desires evaluations at infinity or near singularities. We define several such functions below.
 
-# Exponentiation
-
-The natural exponential function:
+# bigexp
 
 ```python
 def bigexp(x):
@@ -11,7 +9,7 @@ def bigexp(x):
     else: return exp(x)
 ```
 
-The power of two floats:
+# bigpow
 
 ```python
 def bigpow(x, y):
@@ -27,9 +25,7 @@ def bigpow(x, y):
 
 Note the conventions chosen here are `1/0.0 == inf` and `(-inf)**y == inf` if `y` is a positive non-integer.
 
-# Logarithm
-
-The logarithm:
+# biglog
 
 ```python
 def biglog(x, b = math.e):
