@@ -15,7 +15,20 @@ The [super square root](https://en.wikipedia.org/wiki/Tetration#Square_super-roo
 It is simple enough to bound the solution by 1/e and *a*. An estimate of the solution may be given by log( 1 + *a* ).
 
 ```python
->>> ssqrt = lambda a: solver.root_in(lambda x: x**x-a, 1/math.e, a, x = math.log(1+a))
+>>> def bigpow(x, a):
+...     if a < 0:
+...         res = bigpow(x, -a)
+...         if res == 0: return inf
+...         else: return 1/res
+...     elif a < 1:
+...         return x**a
+...     else:
+...         if x < solver.realmax**(1/a):
+...             return x**a
+...         else:
+...             return inf
+... 
+>>> ssqrt = lambda a: solver.root_in(lambda x: bigpow(x, x)-a, 1/math.e, a, x = math.log(1+a))
 >>> 
 >>> ssqrt(100)
 f(4.629158318133363)    = 1104.2434044621323
