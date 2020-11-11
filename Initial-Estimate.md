@@ -14,6 +14,8 @@ The super square root of *a* is given by the solution to the equation
 
 It is simple enough to bound the solution by 1/e and *a*. An estimate of the solution may be given by log( 1 + *a* ).
 
+Note that [bigpow](https://github.com/SimpleArt/solver/wiki/Big-Functions#bigpow) is used to avoid overflow.
+
 ```python
 >>> def bigpow(x, a):
 ...     if a < 0:
