@@ -18,11 +18,11 @@ Bracketing methods are frequently used to give safe guaranteed convergence to po
 
 *f* ( *x* ) = *x*<sup>5</sup> + *x* + *a*
 
-The unique root may be easily bounded by -inf and inf. Tighter bounds may be given by 0 and -*a*.
+The unique root may be easily bounded by -inf and inf. Tighter bounds may be given by 0 and -*a*, an initial estimate of -*a*<sup>1/5</sup> may be used.
 
 ```python
 >>> bring_radical_inf = lambda a: solver.root_in(lambda x: (x*x*x*x+1)*x+a, -inf, inf)
->>> bring_radical = lambda a: solver.root_in(lambda x: (x*x*x*x+1)*x+a, 0, -a)
+>>> bring_radical = lambda a: solver.root_in(lambda x: (x*x*x*x+1)*x+a, 0, -a, x = -solver.sign(a)*abs(a)**0.2)
 ```
 
 Note that *f* ( *x* ) is written using [Horner's method](https://en.wikipedia.org/wiki/Horner%27s_method). This is useful to ensure evaluation at infinite is accurate.
@@ -58,17 +58,16 @@ f(-1.1329975658850653) = 0.0
 -1.1329975658850653
 >>> 
 >>> bring_radical(3)
-f(-0.754375)    = 2.0013177038552468
-f(-1.8771875)   = -22.186972519016408
-f(-1.3157812500000001)  = -2.259613797904356
-f(-1.035078125)         = 0.7767872505051288
-f(-1.1251393585452856)  = 0.07171176698213078
-f(-1.1328054826463587)  = 0.001774162088964637
-f(-1.1330057406226393)  = -7.552914171693459e-05
-f(-1.1329975663169798)  = -3.990551888932714e-09
+f(-1.2513452669645562)  = -1.3195601799483843
+f(-0.0025)      = 2.9974999999999024
+f(-1.003392380050711)   = 0.9795302462056825
+f(-1.1273688235076336)  = 0.0515466556363493
+f(-1.1328810069702822)  = 0.001076715466046707
+f(-1.1329978644624947)  = -2.7586227910880723e-06
+f(-1.1329975658910871)  = -5.5637272566855245e-11
 f(-1.13299756588506)    = 4.884981308350689e-14
 f(-1.1329975658850706)  = -4.884981308350689e-14
-10th iteration:
+9th iteration:
 f(-1.1329975658850653) = 0.0
 -1.1329975658850653
 ```
@@ -110,11 +109,15 @@ and the tight bound
 
 agm( 1, *a*<sup>2</sup> ) ≥ *a*
 
+And the estimate for large *a*:
+
+agm( 1, *a* log( *a* ) ) ≈ *a*
+
 The inverse agm may be solved for with the following:
 
 ```python
 >>> inv_agm_inf = lambda a: solver.root_in(lambda x: agm(1, x)-a, 0, inf)
->>> inv_agm = lambda a: solver.root_in(lambda x: agm(1, x)-a, 0, a*a)
+>>> inv_agm = lambda a: solver.root_in(lambda x: agm(1, x)-a, 0, a*a, x = a*math.log(a))
 ```
 
 An example:
@@ -145,11 +148,11 @@ f(6.557022638302128) = -4.440892098500626e-16
 6.557022638302128
 >>> 
 >>> inv_agm(3.14)
-f(2.47356225)   = -1.48624824911884
-f(6.228814351325186)    = -0.1107902057554524
-f(6.5706079034066525)   = 0.004563351052125686
-f(6.557029234043282)    = 2.2159633128460143e-06
-f(6.55702263833039)     = 9.495071395804189e-12
+f(3.604341740728682)    = -1.0445220987220547
+f(6.388442079327336)    = -0.056774160176538135
+f(6.574975202143354)    = 0.0060299749844427986
+f(6.557027062998839)    = 1.4865601385416483e-06
+f(6.557022638314796)    = 4.25570689799315e-12
 f(6.55702263830211)     = -5.773159728050814e-15
 f(6.557022638302145)    = 5.773159728050814e-15
 7th iteration:
