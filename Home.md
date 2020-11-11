@@ -32,9 +32,9 @@ Shared properties of these methods are as follows:
 
 # [Usage](https://github.com/SimpleArt/solver/wiki/Example-Usage)
 
-`solver.root_in(f, x1, x2, {method, iterations, abs_err_1, rel_err_1, abs_err_2, rel_err_2, safe_start, f1, f2})`
+`solver.root_in(f, x1, x2, {method, iterations, abs_err_1, rel_err_1, abs_err_2, rel_err_2, x, f1, f2})`
 
-`solver.optimize(g, x1, x2, {method, iterations, abs_err_1, rel_err_1, abs_err_2, rel_err_2, safe_start, f})`
+`solver.optimize(g, x1, x2, {method, iterations, abs_err_1, rel_err_1, abs_err_2, rel_err_2, x, f})`
 
 `@params`
 - `g`: the searched function for the local extrema.
@@ -45,7 +45,7 @@ Shared properties of these methods are as follows:
 - `abs_err_1`: desired absolute error of `|x1-x2|`.
 - `rel_err_1`: desired relative error of `|x1-x2|`.
 - `abs_err_2, rel_err_1`: initial errors used for tolerance.
-- `safe_start`: use bisection if True (recommended) or secant if False on the first iteration.
+- `x`: optional initial estimate of the root, set to binary search if not given.
 - `f1, f2`: optional initial values of `f(x1)` and `f(x2)`.
 
 Options which can be enabled/disabled for additional usage:
