@@ -23,7 +23,7 @@ It is simple enough to bound the solution by 1/e and *a*. An estimate of the sol
 ...     elif a < 1 or x < solver.realmax**(1/a):
 ...         return x**a
 ...     else:
-...         return inf
+...         return inf*solver.sign(x)**a
 ... 
 >>> ssqrt = lambda a: solver.root_in(lambda x: bigpow(x, x)-a, 1/math.e, a, x = math.log(1+a))
 >>> 
