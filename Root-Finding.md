@@ -6,7 +6,7 @@ is the process of solving for *x* in the equation
 
 which appears in many applications. Root finding may be used to solve equations, find inverse functions, and much more.
 
-Roots do not always exist (ex. *f* ( *x* ) = e<sup>*x*</sup> ), so finding roots can be troublesome. The existence of a root may be guaranteed provided that *f* is continuous and two points are known where *f* ( *x*<sub>1</sub> ) and *f* ( *x*<sub></sub> ) have different signs. This occurs whenever the graph of *y* = *f* ( *x* ) passes *through* the *x*-axis.
+Roots do not always exist (ex. *f* ( *x* ) = e<sup>*x*</sup> ), so finding roots can be troublesome. The existence of a root may be guaranteed provided that *f* is continuous and two points are known where *f* ( *x*<sub>1</sub> ) and *f* ( *x*<sub>2</sub> ) have different signs. This occurs whenever the graph of *y* = *f* ( *x* ) passes *through* the *x*-axis.
 
 **Definition:** If *f* ( *x*<sub>1</sub> ) and *f* ( *x*<sub>2</sub> ) have different signs, then [ *x*<sub>1</sub>, *x*<sub>2</sub> ] is called a **bracket** for a root.
 
