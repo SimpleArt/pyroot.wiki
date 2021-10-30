@@ -1,8 +1,3 @@
-- [Absolute Error](https://github.com/SimpleArt/solver/wiki/Error-and-Convergence#absolute-error)
-- [Relative Error](https://github.com/SimpleArt/solver/wiki/Error-and-Convergence#relative-error)
-- [Order of Convergence](https://github.com/SimpleArt/solver/wiki/Error-and-Convergence#order-of-convergence)
-- [Rate of Convergence](https://github.com/SimpleArt/solver/wiki/Error-and-Convergence#rate-of-convergence)
-
 # Absolute Error
 There are two main types of error. The absolute error is defined as the distance from the root and is bounded by | *x* - *y* |. This gives one way to terminate and is often the type of error a user wants. To guarantee this error is halved, the [arithmetic mean (AM)](https://github.com/SimpleArt/solver/wiki/Binary-Search#arithmetic-mean-am) is used.
 
@@ -20,14 +15,17 @@ All methods have an order of convergence of at least 1.000, meaning they will co
 
 Assuming the root is simple, the orders of convergence for each of the methods are as follows:
 
-| Method | Order |
-| :--- | :---: |
-| Bisection | 1.000 |
-| False Position | 1.414 |
-| Muller | 1.731 |
-| Dekker | 1.618 |
-| Brent | 1.731 |
-| Chandrupatla | 1.731 |
+| Method | Order | Root of |
+| :--- | :---: | :---: |
+| Bisection | 1.000 | *x* - 1 |
+| False Position | 1.414 | *x* <sup>2</sup> - 2 |
+| Newton\* | 2.000 | *x* - 2 |
+| Muller | 1.731 | *x* <sup>12</sup> - 9 *x* <sup>8</sup> + 1 |
+| Dekker | 1.618 | *x* <sup>2</sup> - *x* - 1 |
+| Brent | 1.731 | *x* <sup>12</sup> - 9 *x* <sup>8</sup> + 1 |
+| Chandrupatla | 1.731 | *x* <sup>12</sup> - 9 *x* <sup>8</sup> + 1 |
+
+\*Note: Newton's method requires the derivative `fprime`.
 
 # Rate of Convergence
 The rate of convergence is a refinement of the order of convergence. While the order of convergence describes the first term in the error, the rate of convergence describes the second term.
