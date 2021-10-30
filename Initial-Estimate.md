@@ -61,7 +61,7 @@ def bring_radical(a):
     def f(x):
         return (x*x*x*x + 1) * x + a
     if abs(a) > 1:
-        x = -sign(a)*abs(a)**0.2
+        x = -sign(a) * abs(a) ** 0.2
     else:
         x = (a*a*a*a - 1) * a
     return solver(f, 0, -a, x=x)
