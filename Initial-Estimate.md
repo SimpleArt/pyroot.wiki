@@ -14,8 +14,6 @@ The super square root of *a* is given by the solution to the equation
 
 It is simple enough to bound the solution by 1/e and *a*. An estimate of the solution may be given by log( 1 + *a* ).
 
-Note that [bigpow](https://github.com/SimpleArt/solver/wiki/Big-Functions#bigpow) is used to avoid overflow.
-
 ```python
 from math import e as E
 from math import log
@@ -44,7 +42,7 @@ The Bring radical of *a* is given by the root of the following function:
 
 *f* ( *x* ) = *x*<sup>5</sup> + *x* + *a*
 
-The unique root may be easily bounded by 0 and -*a*, an initial estimate of -*a*<sup>1/5</sup> may be used when | *a* | > 1, otherwise *a*<sup>5</sup> - *a* may be used.
+The unique root may be easily bounded by 0 and -*a*. An initial estimate of -*a*<sup>1/5</sup> may be used when | *a* | > 1, otherwise an initial estimate of *a*<sup>5</sup> - *a* may be used.
 
 Note that *f* ( *x* ) is written using [Horner's method](https://en.wikipedia.org/wiki/Horner%27s_method). This is useful to ensure evaluation at infinite is accurate.
 
