@@ -23,12 +23,6 @@ from pyroot import solver
 
 inf = float("inf")
 
-def super_square(x):
-    try:
-        return x ** x
-    except OverflowError:
-        return inf
-
 def ssqrt(a):
     def f(x):
         try:
