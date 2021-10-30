@@ -1,76 +1,38 @@
-# Welcome to the solver wiki!
+Welcome to the `pyroot` wiki!
+=============================
+The purpose of this Python library is to provide implements advanced bracketed root-finding methods for single-variable functions. These methods are meant to both guarantee convergence and also minimize the number of function calls made, even if extremely poor estimates of the root are initially provided or the function is not very well-behaved.
 
-The purpose of this package is to provide methods that give solutions to two main classes of numerical problems, root-finding and optimization, with guaranteed convergence, under certain conditions.
+What is root-finding?
+---------------------
+Root-finding is the process of solving for `x` which satisfies `f(x) = 0`, for some given function `f`. Root-finding appears in many scenarios. To list a few:
+- Solving `y = f(x)` for `x` is the same as solving `y - f(x) = 0`.
+- Finding the extreme values of `f(x)` (e.g. the minimum value) is (almost) the same as solving `fprime(x) = 0`.
 
-**Root-finding** is the task of solving *f* ( *x* ) = 0. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) has different signs at those points. Roots which do not have this behavior cannot be found with guaranteed convergence, but optimization allows one to find how close *f* ( *x* ) can get to 0.
+Why bracketing methods? Why not iterative methods?
+--------------------------------------------------
+Consider trying to find the roots of `x^2 + 1e-5` and `x^2 - 1e-5`. Graphically, both functions appear to be nearly identical, yet one has no roots and the other has two roots. How, then, can one determine if a continuous function has a root? The only way without analyzing the particular function (which is not always necessary or feasible) is to simply identify two points, `x1` and `x2`, where `f(x)` takes on two different signs. For example, taking `x1 = 0` and `x2 = 1`, we find that the second function gives `f(0) = -1e-5 < 0 < 0.99995 = f(1)`, which means there is a root between `0` and `1`.
 
-**Optimization** is the task of finding extreme values, a.k.a. local extrema, of *f* ( *x* ), which is a solution to *f* ( *x* + d*x* ) = *f* ( *x* - d*x* ) as d*x* approaches 0. This may be estimated by taking very small d*x*, based on the desired error. Convergence to a solution may be guaranteed if two points, *x*<sub>1</sub> and *x*<sub>2</sub>, are known, where *f* ( *x* ) is increasing on one side and decreasing on the other. This is measured either by a given derivative function or an estimate using *f* ( *x* + d*x* ) - *f* ( *x* - d*x* ). To find the extrema, root-finding is then used.
+Bracketing methods are methods which use the fact that a root lies between `x1` and `x2` to find the root. These methods work by iteratively shrinking this interval down until it reaches some desired size. This is opposed to iterative methods such as Newton's method, which attempt to *refine* an estimate of the root.
 
-# Example
+Below contains a list of reasons why bracketing methods may be preferred over iterative methods in your case.
 
-![Example plot](https://i.imgur.com/nrIDo0c.jpg)
+### Guaranteed Convergence
+Iterative methods provide **no guarantee of convergence. To assure oneself that Newton's method is in fact converging to the root, a decent amount of math may be required. In contrast, a bracketing method is guaranteed to always be improving its estimates, and hence is able to have **guaranteed convergence**.
 
-The above plot shows a function with two roots and two extreme values, where one of the roots is an extreme value. The root on the right may be bracketed using an initial bracket such as [0, 2]. The root on the left may be bracketed using an initial bracket such as [0, -2]. Note that `solver.root_in` should be used on the right root but `solver.optimize` should be used on the left root. There is also an extreme value bracketed by [0, 2], which occurs at *x* = 0.6.
+### Guaranteed Error
+Since bracketing methods use the fact that a root lies between `x1` and `x2` to find the root, this means the error can be bound as `|x1 - x2|`. If one desires a solution accurate to 12 digits, the solution will actually be accurate to 12 digits. However, iterative methods require much more mathematical analysis to determine how accurate their results actually are.
 
-# Properties
+### Robust Initial Estimates
+You may not find iterative methods robust to initial estimates. This is one of the most **common issues** with Newton's method; you have to already have a really good estimate of the root to even start. In contrast, a bracketing method may be used with arbitrarily bad initial estimates; in fact many of the `pyroot` [examples](https://github.com/SimpleArt/pyroot/wiki/Examples) show that even with an initial estimate of `x1 = -inf` and `x2 = inf`, it may only cost you 2 or 3 extra iterations. This makes bracketing methods significantly **more robust** to the average programmer.
 
-Shared properties of these methods are as follows:
+### Faster Initial Convergence
+Even if methods like Newton's method do happen to converge to the root, they may have a lot of initial trouble. For example in the graph below, Newton's method eventually converges to the root on the left but remains stuck on the right for many many iterations.
 
-- `solver.root_in` uses one function evaluation per iteration.
-- `solver.optimize` uses one derivative evaluation per iteration, which is two function evaluations if the derivative is not given. This may mean optimization is two times slower than expected.
-- If *f* ( *x* ) does not change sign, then:
-  - One iteration of the secant method is used.
-  - If the points are close to the root, the returned result is likely also very close to the root.
-  - The returned result is outside of the bracketing interval.
-- Convergence is guaranteed in at most 254 iterations (or at most 115 iterations with default settings).
-  - To guarantee convergence, binary search, is used after 4 consecutive iterations without the bracketing interval halving.
-  - To avoid unnecessary binary search when the root is actually being approached rapidly, a combination of methods (including an Illinois-like method) is tried to bring the estimate of the root towards x1.
-- Infinitely large initial brackets may be used, as well as initial points where *f* ( *x* ) is infinite.
-  - Infinite brackets are rounded inwards to the nearest finite float.
-  - Optimization when *g* ( *x* ) is infinite will lead to unexpected or incorrect results if *x* is finite and *g* has to be numerically estimated. Often at such points the slope on either side of *x* has different signs. For example, *g* ( *x* ) = 1 / *x*<sup>2</sup> has +∞ slope on the left of *x* = 0 and -∞ slope on the right of *x* = 0. If, however, *x* is infinite, then there is only one "side", meaning the slope can be chosen accordingly with correct sign. Likewise, if *x* is infinite but *g* ( *x* ) is not, it is assumed that the slope is 0 for a horizontal asymptote.
-- Brackets do not care about the order, [-3, 2] and [2, -3] are the same.
+![An example of Newton's method struggling to converge.](https://i.imgur.com/YaCdAwE.jpg)
 
-# [Usage](https://github.com/SimpleArt/solver/wiki/Example-Usage)
+One could argue that it is the fault of the programmer for starting on the right side instead of the left side, but realizing this can be very difficult, especially without any sort of graph to gain some intuition as to what the function looks like.
 
-`solver.root_in(f, x1, x2, {method, iterations, abs_err_1, rel_err_1, abs_err_2, rel_err_2, x, f1, f2})`
+In contrast, bracketing methods have the ability to avoid problematic iterations such as this, where the estimate of the root either becomes worse than before or very small steps are taken far away from the root (notice that the first few iterations on the far right make very little progress). For example, a good bracketing method would stop trying to estimate the root when it knows it is failing and fall back onto methods such as [binary search](https://en.wikipedia.org/wiki/Bisection_method), which would forcefully pull iterations much closer to the root until better methods can be used again.
 
-`solver.optimize(g, x1, x2, {method, iterations, abs_err_1, rel_err_1, abs_err_2, rel_err_2, x, f})`
-
-`@params`
-- `g`: the searched function for the local extrema.
-- `f`: the searched function for the root. Represents the derivative of `g` for `solver.optimize`.
-- `x1, x2`: initial bracket.
-- `method`: string name of the method used for `solver.root_in`.
-- `iterations`: limit on the number of iterations before binary search is used instead of the chosen method.
-- `abs_err_1`: desired absolute error of `|x1-x2|`.
-- `rel_err_1`: desired relative error of `|x1-x2|`.
-- `abs_err_2, rel_err_1`: initial errors used for tolerance.
-- `x`: optional initial estimate of the root, set to binary search if not given.
-- `f1, f2`: optional initial values of `f(x1)` and `f(x2)`.
-
-Options which can be enabled/disabled for additional usage:
-
-- `solver.print_iterations = True` to see intermediate iterations.
-- `solver.print_result = True` to see final result.
-- `solver.return_iterations` to return the number of iterations instead of the root. (For testing.)
-
-`@methods`
-```python
-bracketing_method_dict = {
-    'bisection'              : bisection,
-    'binary search'          : bisection,
-    'regula falsi'           : secant,
-    'false position'         : secant,
-    'secant'                 : secant,
-    'muller'                 : newton_quadratic,
-    'quadratic'              : newton_quadratic,
-    'dekker'                 : dekker,
-    'brent'                  : brent,
-    'iq'                     : brent,
-    'inverse quadratic'      : brent,
-    'chandrupatla'           : chandrupatla,
-    'chandrupatla quadratic' : chandrupatla_quadratic,
-    'quadratic safe'         : chandrupatla_quadratic,
-    'chandrupatla mixed'     : chandrupatla_mixed       # default
-}
-```
+### Domain Error
+Another common issue with iterative methods like Newton's method is that they have no respect for the domain of a function. Bracketing methods however are guaranteed to stay within their given interval. Even better, bracketing methods can often take *advantage* of a function's domain by using extreme points. For example, it may be easy to bound the solution between `x1 = 0` and `x2 = 1` when your function is only defined between `0` and `1`.
