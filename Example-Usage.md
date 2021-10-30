@@ -212,4 +212,4 @@ And for `bring_radical_table`, we get:
 
 One can see that Newton's method is the fastest for these examples, but it does require the derivative. Brent's method also appears to outperform the default method. This is because both Newton's and Brent's methods are aggressive, and assume the provided function is well-behaved. Indeed, graphing this example affirms this assumption.
 
-![A graph of x^5 + x + 3.](https://imgur.com/YrGFpag)
+![A graph of x^5 + x + 3.](https://i.imgur.com/YrGFpag.jpg)
