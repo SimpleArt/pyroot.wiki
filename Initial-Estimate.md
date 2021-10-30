@@ -29,11 +29,20 @@ def ssqrt(a):
             return inf
     return solver(f, 1 / E, a, x=log(1+a))
 
-print(ssqrt(100))
+for i in range(1, 10):
+    print(f"ssqrt(1e{i}) = {ssqrt(10.0 ** i)}")
 ```
 Out:
 ```
-3.597285023540418
+ssqrt(1e1) = 2.5061841455887692
+ssqrt(1e2) = 3.597285023540418
+ssqrt(1e3) = 4.555535705195128
+ssqrt(1e4) = 5.4385826960183055
+ssqrt(1e5) = 6.270919555562045
+ssqrt(1e6) = 7.065796728299621
+ssqrt(1e7) = 7.831389511591177
+ssqrt(1e8) = 8.573184508037382
+ssqrt(1e9) = 9.29508690037622
 ```
 
 ### [Bring Radical](https://en.wikipedia.org/wiki/Bring_radical)
