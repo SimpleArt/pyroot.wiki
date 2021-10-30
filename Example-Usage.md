@@ -1,163 +1,215 @@
-Root-finding has many applications. Usually it is used to solve equations or invert functions. Some examples are shown below.
-
-## Setup
-
-To setup the solver, run the following.
-
-```python
->>> import solver, math
->>> solver.print_iterations = True  # Print intermediate iterations
->>> solver.print_result = True  # Print final result
->>> inf = float('inf')
->>> nan = float('nan')
-```
-
 ### [Bring Radical](https://en.wikipedia.org/wiki/Bring_radical)
 
 Bracketing methods are frequently used to give safe guaranteed convergence to polynomial roots. The Bring radical of *a* is given by the root of the following function:
 
-*f* ( *x* ) = *x*<sup>5</sup> + *x* + *a*
+*f* ( *x* ) = *x* <sup>5</sup> + *x* + *a*
 
-The unique root may be easily bounded by -inf and inf. Tighter bounds may be given by 0 and -*a*, an initial estimate of -*a*<sup>1/5</sup> may be used.
+The unique root may be easily bounded by -inf and inf. Tighter bounds may be given by 0 and -*a*, an initial estimate of -*a* <sup>1/5</sup> may be used.
 
 ```python
->>> bring_radical_inf = lambda a: solver.root_in(lambda x: (x*x*x*x+1)*x+a, -inf, inf)
->>> bring_radical = lambda a: solver.root_in(lambda x: (x*x*x*x+1)*x+a, 0, -a, x = -solver.sign(a)*abs(a)**0.2)
+from pyroot import sign, solver
+
+inf = float("inf")
+
+def bring_inverse(x):
+    """The inverse of the Bring radical is x^5 + x."""
+    return (x*x*x*x + 1) * x
+
+def bring_radical_inf(a):
+    """Apply the solver from -inf to +inf."""
+    return solver(lambda x: bring_inverse(x) + a, -inf, inf)
+
+def bring_radical(a):
+    """A more efficient implementation using more accurate estimates and an initial estimate of the root."""
+    return solver(lambda x: bring_inverse(x) + a, 0, -a, x=-sign(a) * abs(a)**0.2)
 ```
 
-Note that *f* ( *x* ) is written using [Horner's method](https://en.wikipedia.org/wiki/Horner%27s_method). This is useful to ensure evaluation at infinite is accurate.
+Note that `bring_inverse` is written using [Horner's method](https://en.wikipedia.org/wiki/Horner%27s_method). This is useful to ensure evaluation at infinite is accurate.
 
-An example using each:
+Some examples of each:
 
 ```python
 >>> bring_radical_inf(3)
-f(0.0)  = 3.0
-f(-4.505468419248679e+307)      = -inf
-f(-0.0025)      = 2.9974999999999024
-f(-1.1291830225742e+307)        = -inf
-f(-1.6843663460489842e+152)     = -inf
-f(-6.505379898724002e+74)       = -inf
-f(-1.2784705175366765e+36)      = -3.4154944711146534e+180
-f(-5.6676072124069576e+16)      = -5.847883625645094e+83
-f(-11933126.867465097)  = -2.4197544060825347e+35
-f(-173.15609571667392)  = -155664264818.58813
-f(-0.6620888083132845)  = 2.2106836212135605
-f(-43.89755451174195)   = -163005306.60992673
-f(-5.407088939301177)   = -4624.275387295657
-f(-1.899311881146596)   = -23.61549617872235
-f(-1.2807003447299403)  = -1.7260843411750422
-f(-0.9713945765216124)  = 1.163680579339632
-f(-1.1205732993807247)  = 0.11256990907431952
-f(-1.132603063658971)   = 0.0036426287128219492
-f(-1.132998420652634)   = -7.89739319895233e-06
-f(-1.13299756595887)    = -6.818980935463514e-10
-f(-1.13299756588506)    = 4.884981308350689e-14
-f(-1.1329975658850706)  = -4.884981308350689e-14
-22th iteration:
-f(-1.1329975658850653) = 0.0
 -1.1329975658850653
->>> 
 >>> bring_radical(3)
-f(-1.2513452669645562)  = -1.3195601799483843
-f(-0.0025)      = 2.9974999999999024
-f(-1.003392380050711)   = 0.9795302462056825
-f(-1.1273688235076336)  = 0.0515466556363493
-f(-1.1328810069702822)  = 0.001076715466046707
-f(-1.1329978644624947)  = -2.7586227910880723e-06
-f(-1.1329975658910871)  = -5.5637272566855245e-11
-f(-1.13299756588506)    = 4.884981308350689e-14
-f(-1.1329975658850706)  = -4.884981308350689e-14
-9th iteration:
-f(-1.1329975658850653) = 0.0
 -1.1329975658850653
+>>> x = bring_radical(3)
+>>> bring_inverse(x)
+-3.0
 ```
 
-### Inverse of [Arithmetic-Geometric Mean](https://en.wikipedia.org/wiki/Arithmetic%E2%80%93geometric_mean)
+To watch the iterations, we can use `solver_generator` instead.
+```python
+from pyroot import sign, solver_generator
+from tabulate import tabulate
 
-In many cases, such as with the Bring radical, Newton's method may be used. In some cases, however, the function is not differentiable or the derivative cannot be found easily. The solution to
+inf = float("inf")
 
-agm( 1, *x* ) = *a*, *a* > 0
+def bring_inverse(x):
+    """The inverse of the Bring radical is x^5 + x."""
+    return (x*x*x*x + 1) * x
 
-is one such example, where agm is the Arithmetic-Geometric Mean.
+def bring_radical_inf_table(a):
+    """Apply the solver from -inf to +inf."""
+    def f(x):
+        return bring_inverse(x) + a
+    iterations = [(i, x, f(x)) for i, x in enumerate(solver_generator(f, -inf, inf))]
+    print(tabulate(iterations, ("i", "x", "y")))
 
-We may define the agm as follows:
+def bring_radical_table(a):
+    """A more efficient implementation using more accurate estimates and an initial estimate of the root."""
+    def f(x):
+        return bring_inverse(x) + a
+    iterations = [(i, x, f(x)) for i, x in enumerate(solver_generator(f, 0, -a, x=-sign(a) * abs(a)**0.2))]
+    print(tabulate(iterations, ("i", "x", "y")))
+```
+
+The same examples as before:
 
 ```python
->>> def bigsqrt(x):
-...     if x < 0: return nan
-...     elif x == inf: return inf
-...     else: return math.sqrt(x)
-...
->>> def agm(x, y):
-...     if x < 0 or y < 0: return nan
-...     if x == 0 or y == 0: return 0
-...     if x == inf or y == inf: return inf
-...     while abs(x-y) > 1e-15 * x:
-...         # Written this way to handle really big values
-...         x, y = x/2+y/2, bigsqrt(x)*bigsqrt(y)
-...     return x
-...
+>>> bring_radical_inf_table(3)
+  i              x               y
+---  -------------  --------------
+  0  -1.79769e+308  -inf
+  1   1.79769e+308   inf
+  2   0                3
+  3  -1                1
+  4  -2.96875       -230.573
+  5  -1.98438        -29.7538
+  6  -1.49219         -5.89023
+  7  -1.24609         -1.25046
+  8  -1.14174         -0.0819384
+  9  -1.13253          0.00432933
+ 10  -1.133           -2.02749e-05
+ 11  -1.133           -1.13589e-10
+ 12  -1.133            2.37899e-12
+ 13  -1.133           -2.38032e-12
+ 14  -1.133            2.22045e-15
+ 15  -1.133           -2.22045e-15
+ 16  -1.133            0
+>>> bring_radical_table(3)
+  i              x               y
+---  -------------  --------------
+  0   0                3
+  1  -3             -243
+  2  -1.24573         -1.24573
+  3  -1.78006e-307     3
+  4  -0.622865         2.28338
+  5  -0.934298         1.35379
+  6  -1.12068          0.111653
+  7  -1.13406         -0.00985025
+  8  -1.133           -1.98078e-05
+  9  -1.133            9.39296e-10
+ 10  -1.133           -2.38032e-12
+ 11  -1.133            2.37899e-12
+ 12  -1.133            2.22045e-15
+ 13  -1.133           -2.22045e-15
+ 14  -1.133            0
 ```
 
-Some special values are given by
+Perhaps surprisingly one may note that `bring_radical_inf` is only 2 iterations slower than `bring_radical`. To explain, the first 2 iterations are the initial points given. The next iteration for `bring_radical_inf` is to determine the sign of the root. The next iteration is to determine the sign of the order of magnitude of the root (by guessing `-1e0`). The next iteration makes note that the opposing point, `(-1.79769e+308, -inf)`, is of no use to estimating the root, and proceeds to attempt to overestimate the root using only the previous 2 iterations instead. Beyond this, both find the root in roughly the same manner.
 
-agm( 1, 0 ) = 0
-
-agm( 1, inf ) = inf
-
-and the tight bound
-
-agm( 1, *a*<sup>2</sup> ) ≥ *a*
-
-And the estimate for large *a*:
-
-agm( 1, *a* log( *a* ) ) ≈ *a*
-
-The inverse agm may be solved for with the following:
+Let us make one more comparison, using Newton's method and Brent's method. We change the above code to include additional settings, and define `fprime` as well.
 
 ```python
->>> inv_agm_inf = lambda a: solver.root_in(lambda x: agm(1, x)-a, 0, inf)
->>> inv_agm = lambda a: solver.root_in(lambda x: agm(1, x)-a, 0, a*a, x = a*math.log(a))
+def bring_prime(x):
+    """The derivative of `bring_inverse`, equivalent to 5x^4 + 1. Used for Newton's method."""
+    return 5 * x * x * x * x + 1
+
+def bring_radical_inf_table(a, **kwargs):
+    """Apply the solver from -inf to +inf."""
+    def f(x):
+        return bring_inverse(x) + a
+    iterations = [(i, x, f(x)) for i, x in enumerate(solver_generator(f, -inf, inf, **kwargs))]
+    print(tabulate(iterations, ("i", "x", "y")))
+
+def bring_radical_table(a, **kwargs):
+    """A more efficient implementation using more accurate estimates and an initial estimate of the root."""
+    def f(x):
+        return bring_inverse(x) + a
+    iterations = [(i, x, f(x)) for i, x in enumerate(solver_generator(f, 0, -a, x=-sign(a) * abs(a)**0.2, **kwargs))]
+    print(tabulate(iterations, ("i", "x", "y")))
 ```
 
-An example:
+Running `bring_radical_inf_table` once more for Newton's method and Brent's method, we get:
 
 ```python
->>> inv_agm_inf(3.14)
-f(4.505468419248679e+307)       = 9.970866039465392e+304
-f(0.0025)       = -2.9270906023588235
-f(1.1291830225742e+307)         = 2.5038297684899843e+304
-f(1.6843663460489842e+152)      = 7.518590006711519e+149
-f(6.505379898724002e+74)        = 5.884603431514655e+72
-f(1.2784705175366765e+36)       = 2.375884372986266e+34
-f(5.6676072124069576e+16)       = 2227756965607895.2
-f(11933126.867465097)   = 1060139.4547419841
-f(173.15609571667392)   = 38.44574173071693
-f(0.6620888083132845)   = -2.317656493551202
-f(43.89755451174195)    = 10.20072377617062
-f(5.407088939301177)    = -0.39314755787541467
-f(15.0697795957424)     = 2.6301647864855178
-f(6.622904103417896)    = 0.022113618751251618
-f(6.538371832193484)    = -0.006267741940221949
-f(6.557021171454783)    = -4.928150141303433e-07
-f(6.5570226383011825)   = -3.184119634624949e-13
-f(6.557022638302149)    = 6.661338147750939e-15
-f(6.557022638302111)    = -5.773159728050814e-15
-19th iteration:
-f(6.557022638302128) = -4.440892098500626e-16
-6.557022638302128
->>> 
->>> inv_agm(3.14)
-f(3.604341740728682)    = -1.0445220987220547
-f(6.388442079327336)    = -0.056774160176538135
-f(6.574975202143354)    = 0.0060299749844427986
-f(6.557027062998839)    = 1.4865601385416483e-06
-f(6.557022638314796)    = 4.25570689799315e-12
-f(6.55702263830211)     = -5.773159728050814e-15
-f(6.557022638302145)    = 5.773159728050814e-15
-7th iteration:
-f(6.5570226383021275) = -4.440892098500626e-16
-6.5570226383021275
+>>> bring_radical_inf_table(3, fprime=bring_prime, method="newton")
+  i              x                y
+---  -------------  ---------------
+  0  -1.79769e+308   -inf
+  1   1.79769e+308    inf
+  2   0                 3
+  3  -4.375         -1604.22
+  4  -0.0081663         2.99183
+  5  -2.19158         -49.7496
+  6  -1                 1
+  7  -1.16028          -0.263188
+  8  -1.13273           0.00248496
+  9  -1.133             1.50044e-08
+ 10  -1.133            -2.38032e-12
+ 11  -1.133             2.37899e-12
+ 12  -1.133             2.22045e-15
+ 13  -1.133            -2.22045e-15
+ 14  -1.133             0
+>>> bring_radical_inf_table(3, method="brent")
+  i              x               y
+---  -------------  --------------
+  0  -1.79769e+308  -inf
+  1   1.79769e+308   inf
+  2   0                3
+  3  -1                1
+  4  -2.96875       -230.573
+  5  -1.98438        -29.7538
+  6  -1.49219         -5.89023
+  7  -1.24609         -1.25046
+  8  -1.12305          0.0905091
+  9  -1.13354         -0.00502739
+ 10  -1.133            1.81389e-05
+ 11  -1.133           -3.55676e-10
+ 12  -1.133            2.37899e-12
+ 13  -1.133           -2.38032e-12
+ 14  -1.133            2.22045e-15
+ 15  -1.133           -2.22045e-15
+ 16  -1.133            0
 ```
 
+And for `bring_radical_table`, we get:
 
+```python
+>>> bring_radical_table(3, fprime=bring_prime, method="newton")
+  i         x               y
+---  --------  --------------
+  0   0           3
+  1  -3        -243
+  2  -1.24573    -1.24573
+  3  -1.07702     0.473849
+  4  -1.13392    -0.00850935
+  5  -1.133       2.62581e-07
+  6  -1.133      -2.38032e-12
+  7  -1.133       2.37899e-12
+  8  -1.133       2.22045e-15
+  9  -1.133      -2.22045e-15
+ 10  -1.133       0
+>>> bring_radical_table(3, method="brent")
+  i          x               y
+---  ---------  --------------
+  0   0            3
+  1  -3         -243
+  2  -1.24573     -1.24573
+  3  -0.884571     1.57385
+  4  -1.06515      0.563792
+  5  -1.14109     -0.0757198
+  6  -1.13279      0.00192294
+  7  -1.133       -3.99473e-06
+  8  -1.133        2.61933e-11
+  9  -1.133       -2.38032e-12
+ 10  -1.133        2.37899e-12
+ 11  -1.133        2.22045e-15
+ 12  -1.133       -2.22045e-15
+ 13  -1.133        0
+```
+
+One can see that Newton's method is the fastest for these examples, but it does require the derivative. Brent's method also appears to outperform the default method. This is because both Newton's and Brent's methods are aggressive, and assume the provided function is well-behaved. Indeed, graphing this example affirms this assumption.
+
+![A graph of x^5 + x + 3.](https://imgur.com/YrGFpag)
