@@ -1,8 +1,8 @@
 # Binary Search
-[Binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm) is a well-known search algorithm with the fastest worst-case convergence. On every iteration, half of all possible solutions are eliminated. When dealing with root-finding on floats, the [bisection method](https://en.wikipedia.org/wiki/Bisection_method) is often synonymous with binary search, but we wish to dispel this misconception and inform our readers on the necessary precautions taken within our solver software to produce a more accurate representation of binary search, which significantly improves the worst case of several thousands of iterations to only 254 iterations (115 under defaults).
+[Binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm) is a well-known search algorithm with the fastest worst-case convergence. On every iteration, half of all possible solutions are eliminated. When dealing with root-finding on floats, the [bisection method](https://en.wikipedia.org/wiki/Bisection_method) is often synonymous with binary search, but we wish to dispel this misconception and inform users on the necessary precautions taken within `pyroot` to produce a more accurate representation of binary search, which significantly improves the worst case of several thousands of iterations to less than 300 iterations (less than 150 under defaults).
 
 # Double Precision
-Most commonly root-finding is done within [double precision (IEEE 754-2008)](https://en.wikipedia.org/wiki/Double-precision_floating-point_format), which uses 64 bits to represent a floating point number. If one bit of accuracy for this float could be recovered per iteration, then convergence can be guaranteed in no more than 64 iterations. Achieving this, however, requires an understanding of the structure of a double, which is often neglected in other root-finding software. Because of this, many other software can take several thousands of iterations to converge, whereas our software is guaranteed to converge in at most about 254 iterations, a stark difference.
+Most commonly root-finding is done within [double precision (IEEE 754-2008)](https://en.wikipedia.org/wiki/Double-precision_floating-point_format), which uses 64 bits to represent a floating point number. If one bit of accuracy for this float could be recovered per iteration, then convergence can be guaranteed in no more than 64 iterations. Achieving this, however, requires an understanding of the structure of a double, which is often neglected in other root-finding software. Because of this, many other software can take several thousands of iterations to converge, whereas our software is guaranteed to converge in at most 300 iterations, a stark difference.
 
 The format of a double comes in 3 parts.
 
@@ -34,7 +34,7 @@ GM( *x*, *y* ) = *sign* √( *x y* ), if sign( *x* ) = sign( *y* )
 
 GM( *x*, *y* ) = 0, otherwise.
 
-It's worth noting that the square root is used here, and depending on the application, we warn this may be a heavy arithmetic operation. The `pyroot.geometric_mean` implementation takes additional care to avoid overflow or underflow when *x* and *y* are both very large or very small.
+It's worth noting that the square root is used here, and depending on the application, we warn this may be a heavy arithmetic operation. We remark however that on a bit level the geometric mean may be approximated for floats without any square root involved, making it much more efficient. The `pyroot.geometric_mean` implementation takes additional care to avoid overflow or underflow when *x* and *y* are both very large or very small.
 
 Intuitively, the geometric mean provides optimal worst-case convergence to the correct order of magnitude.
 
