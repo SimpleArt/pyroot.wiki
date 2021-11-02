@@ -14,13 +14,13 @@ order = lim<sub>*n* &rightarrow; &infin;</sub> *d*<sub>*n*</sub><sup>1/*n*</sup>
 
 which is often interpreted as an approximation in the form of
 
-*d*<sub>*n* + 1</sub> &approx; order &times; *d*<sub>*n*</sub>.
+*d*<sub>*n* + 1</sub> &approx; order &times; *d*<sub>*n*</sub> .
 
-For example, if the order of convergence for a method is 1.500, then it can be expected that that method gains 50.0% more digits accurate on every iteration eventually.
+For example, if the order of convergence for a method is 1.500, then it can be expected that that method gains 50% more digits accurate on every iteration eventually.
 
 In terms of the absolute error, the order is often interpreted as an approximation in the form of
 
-*&epsilon;*<sub>*n* + 1</sub> &approx; *&epsilon;*<sub>*n*</sub><sup>order</sup>
+| *&epsilon;*<sub>*n* + 1</sub> | &approx; | *&epsilon;*<sub>*n*</sub> |<sup>order</sup>
 
 All methods have an order of convergence of at least 1.000, meaning they will converge.
 
